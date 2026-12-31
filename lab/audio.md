@@ -78,3 +78,5 @@ On these synthetic rows the relative L2 error against BF16 was approximately 0.0
 [Experimental paired prefetch and exact output comparison](paired_io.md)
 
 [Elastic cache and verified cache reports](elastic_cache.md)
+
+[Opt-in dense attention staging](dense_attention.md)

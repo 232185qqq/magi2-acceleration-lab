@@ -32,6 +32,9 @@ def attn(self,q,k,v,valid,sink,**kw):
     assert lse.ndim==3 and lse.shape[:2]==Q.shape[:2] and lse.shape[2]>=valid
     calls+=1
     gate=(lse[:,:,:valid].float()-sink.float().reshape(1,-1,1)).sigmoid()
+    writer=kw.get('_dense_writer')
+    if writer is not None:
+        return writer(q,out,gate,valid)
     z=torch.empty(q.shape,dtype=q.dtype,device=q.device)
     for i in range(0,valid,4096):
         block=out[:,:,i:i+4096].float()*gate[:,:,i:i+4096,None]

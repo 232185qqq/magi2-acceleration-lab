@@ -1,5 +1,10 @@
 # Releases · 版本记录
 
+## Unreleased · Dense attention staging
+
+- Optional plan preparation and tile reuse for full attention, with device byte checks and offline latency reports. The standard sampler remains the default. See [measurement scope](lab/dense_attention.md).
+- 新增可选的提前构建与临时块复用。仅通过 CPU 测试，目标 GPU 整片耗时与画质尚待对照。
+
 ## Unreleased · Elastic cache
 
 - Add opt-in segmented cache growth and overlap local reads with GPU cache retrieval in hybrid mode. Keep the previous sampler as default. See [offline tests and monitoring](lab/elastic_cache.md).

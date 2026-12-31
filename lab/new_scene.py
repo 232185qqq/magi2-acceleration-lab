@@ -25,6 +25,8 @@ def main():
     p.add_argument('--cache-mib',type=int,choices=[128,256,384,512,640,768],default=128)
     p.add_argument('--elastic-cache',action='store_true',
                    help='Grow by appending verified segments. Requires --hybrid.')
+    p.add_argument('--attention-mode',choices=['standard','write','ahead','both'],
+                   default='standard',help='Optional dense attention plumbing, no sparsity')
     p.add_argument('--minutes',type=int,default=120)
     p.add_argument('--hybrid', action='store_true')
     p.add_argument('--execute', action='store_true')
@@ -52,12 +54,13 @@ def main():
     job=dict(template['parameters'],seed=seed,label='q-av8')
     job['cache_mib']=args.cache_mib
     job['elastic_cache']=args.elastic_cache
+    job['attention_mode']=args.attention_mode
     job['output_frames']=args.frames
     if (job['steps'],job['version'],job['strength'])!=(8,3,.65):
         raise ValueError('Unexpected base configuration')
     if not args.execute:
         print(json.dumps(dict(seed=seed,steps=8,version=3,strength=.65,frames=args.frames,
-            fps=25,refs=2,cache_mib=args.cache_mib,elastic_cache=args.elastic_cache,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,paired_io=args.paired_io,mode='plan')))
+            fps=25,refs=2,attention_mode=args.attention_mode,cache_mib=args.cache_mib,elastic_cache=args.elastic_cache,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,paired_io=args.paired_io,mode='plan')))
         return
     if not __debug__ or not Path('MAGI-2-INT4.json').is_file():
         raise RuntimeError('Run in lab/ with assertions enabled')
@@ -125,7 +128,12 @@ def main():
     if args.elastic_cache:
         cmd.append('--elastic-cache')
     cmd.extend(['--cache-mib',str(args.cache_mib),'--frames',str(args.frames)])
-    subprocess.run(cmd,check=True)
+    cmd.extend(['--attention-mode',args.attention_mode])
+    env=os.environ.copy()
+    if args.attention_mode in ('ahead','both'):
+        # Never mutate the launching shell or toggle an environment flag from a worker.
+        env['CUDNN_FRONTEND_ENABLE_FROST_ENGINES']='1'
+    subprocess.run(cmd,check=True,env=env)
     video=time.monotonic()-start
     subprocess.run([sys.executable,'-Bu','native_av.py','--run',str(folder)],check=True)
     total=time.monotonic()-start

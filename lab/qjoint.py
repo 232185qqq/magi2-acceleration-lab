@@ -71,6 +71,18 @@ def run(w,data):
   w.status('predict')
  try:
   h['probe']=qfast_attn.ready(data['mix_steps'],float(data['threshold']))
+  mode=data.get('attention_mode','standard')
+  if mode not in ('standard','write','ahead','both'):
+   raise ValueError('Unknown attention mode')
+  h['attention_mode']=mode
+  h['attention_build']=qfast_attn.state.build_report
+  if mode in ('write','both'):
+   from dense_staging import check_device
+   h['attention_write_check']=check_device()
+   qfast_attn.state.direct_output=True
+  if mode in ('ahead','both'):
+   from dense_staging import Ahead
+   qfast_attn.state.ahead=Ahead(h['attention_build'])
   h['mix_stats']=qfast_attn.state.rows
   h['eligible_steps']=data['mix_steps']
   h['guard_tol']=data['threshold']

@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 class Plan:
-    def __init__(self, q, k, v, use_fp8, handle):
+    def __init__(self, q, k, v, use_fp8, handle, *, defer_scalars=False):
         import cudnn
         self.h = handle
         self.fp8 = use_fp8
@@ -24,9 +24,10 @@ class Plan:
         for name, val in zip(('q', 'k', 'v'), (q, k, v)):
             self.x[name] = g.tensor(name=name, dim=list(val.shape), stride=list(val.stride()), data_type=dt)
         scalar_shape, scalar_stride = [1]*4, [1]*4
-        self.ones = torch.ones(scalar_shape, device=q.device, dtype=torch.float32)
-        self.pscale = self.ones * 448.
-        self.pinv = self.ones / self.pscale
+        self.device = q.device
+        self.ones = None
+        if not defer_scalars:
+            self.scalars()
         cfg = dict(generate_stats=True, attn_scale=128**-.5, use_causal_mask=False)
         if self.fp8:
             for name in ('descale_q', 'descale_k', 'descale_v', 'descale_s', 'scale_s', 'scale_o'):
@@ -44,6 +45,11 @@ class Plan:
         self.work = int(g.get_workspace_size())
         assert 0 <= self.work < 1024**3
 
+    def scalars(self):
+        self.ones = torch.ones([1]*4, device=self.device, dtype=torch.float32)
+        self.pscale = self.ones * 448.
+        self.pinv = self.ones / self.pscale
+
     @staticmethod
     def pack(x):
         # Single symmetric range per tensor. Use both signs without materializing abs(x).
@@ -58,6 +64,8 @@ class Plan:
 
     def __call__(self, q, k, v):
         import cudnn
+        if self.ones is None:
+            self.scalars()
         if self.fp8:
             data = {'descale_s':self.pinv, 'scale_s':self.pscale, 'scale_o':self.ones}
             for name, val in zip(('q','k','v'),(q,k,v)):

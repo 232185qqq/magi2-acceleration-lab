@@ -7,6 +7,7 @@ ordinary dense BF16 implementation. The result and LSE types stay BF16/FP32.
 import json
 import os
 import gc
+import time
 from pathlib import Path
 import torch
 from qfrost import Plan
@@ -73,6 +74,9 @@ class Guard:
         self.steps = frozenset(steps)
         self.tol, self.band = tol, band
         self.plan = self.h = self.key = None
+        self.ahead = None
+        self.build_report = {}
+        self.direct_output = False
         self.rows = []
         self.blocked = set()
         self.fault = None
@@ -98,13 +102,21 @@ class Guard:
         if self.plan is not None:
             assert key == self.key
             return
+        if self.ahead is not None:
+            ready = self.ahead.take(key)
+            if ready is not None:
+                self.plan, self.h = ready
+                self.key = key
+                return
         opt = 'CUDNN_FRONTEND_ENABLE_FROST_ENGINES'
         previous = os.environ.get(opt)
+        start = time.perf_counter()
         try:
             os.environ[opt] = '1'
             import cudnn
             self.h = cudnn.create_handle()
             self.plan = Plan(q, k, v, True, self.h)
+            self.build_report['sync_build_s'] = round(time.perf_counter()-start,6)
             self.key = key
         finally:
             if previous is None:
@@ -113,6 +125,9 @@ class Guard:
                 os.environ[opt] = previous
 
     def close(self):
+        if self.ahead is not None:
+            self.ahead.close()
+            self.ahead = None
         if self.h is not None:
             import cudnn
             self.plan = self.key = None
@@ -122,6 +137,9 @@ class Guard:
     def run(self, q, k, v, sink, full, valid):
         q,k,v = packed(q),packed(k),packed(v)
         self.build(q, k, v)
+        if self.direct_output:
+            from dense_staging import pack_into
+            self.plan.pack = pack_into
         y, lse = self.plan(q, k, v)
         t1 = torch.cuda.Event(enable_timing=True)
         t2 = torch.cuda.Event(enable_timing=True)
@@ -150,6 +168,9 @@ class Guard:
         for name, x in [('peak_rel', rel), ('min_cos', cos), ('lse_max', worst), ('max_abs', peak)]:
             r[name] = round((min if name == 'min_cos' else max)(r[name], x), 6)
         r['accepted'] += 1
+        if self.direct_output:
+            from dense_staging import write_mixed
+            return write_mixed(full,y,lse,sink,valid)
         return output(full, y, lse, sink, valid)
 
 
@@ -201,4 +222,10 @@ def attn(self, q, k, v, valid, sink, **kw):
             torch.cuda.empty_cache()
     import qfast_attn
     state.row['bf16'] += 1
-    return qfast_attn.attn(self, q, k, v, valid, sink, **kw)
+    if state.direct_output:
+        from dense_staging import write_gate
+        kw['_dense_writer'] = write_gate
+    result = qfast_attn.attn(self, q, k, v, valid, sink, **kw)
+    if state.ahead is not None and state.j == 0 and state.i == 1:
+        state.ahead.start((Q,K,V))
+    return result

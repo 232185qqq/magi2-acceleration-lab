@@ -117,7 +117,7 @@ if __name__ == '__main__':
             assert sha(args.samples / name) == expected, name
         print('Release video checksums OK')
     if args.cpu:
-        tests = ['cache_admission_test','elastic_cache_test','pooled_reads_test','sampling_report_test','paired_io_test', 'compare_av_test', 'cache_budget_test', 'native_av_test', 'startup_layout_test', 'qclear_test', 'qbank_test', 'qglint_test', 'qguard_test', 'qlayer_test', 'qread_test',
+        tests = ['dense_staging_test', 'attention_trace_test', 'cache_admission_test','elastic_cache_test','pooled_reads_test','sampling_report_test','paired_io_test', 'compare_av_test', 'cache_budget_test', 'native_av_test', 'startup_layout_test', 'qclear_test', 'qbank_test', 'qglint_test', 'qguard_test', 'qlayer_test', 'qread_test',
                  'qresidual_test', 'qsplit_test', 'qstripe_test', 'qstripe_hook_test', 'qsanity',
                  'qflow_test --numpy']
         for test in tests:

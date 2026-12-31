@@ -73,3 +73,5 @@ Spark 只按保留比例精算部分块，其他块仍有汇总开销。探针�
 [双缓冲预取实验与音视频一致性校验](paired_io.md#中文)
 
 [分段缓存实验与逐层命中报告](elastic_cache.md#中文)
+
+[全注意力独立优化实验](dense_attention.zh-CN.md)

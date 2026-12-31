@@ -1,0 +1,60 @@
+{
+  "scope": "CPU conversion microbenchmarks only. No attention product, video or GPU result.",
+  "num_threads": 2,
+  "runs": [
+    {
+      "device": "cpu",
+      "torch": "2.14.0+cu130",
+      "tokens": 4097,
+      "rounds": 9,
+      "includes_attention_matmul": false,
+      "attention_heads": 64,
+      "head_size": 128,
+      "bf16_write": {
+        "standard_ms": 46.919,
+        "candidate_ms": 34.394,
+        "ratio": 1.364,
+        "same_bytes": true
+      },
+      "mixed_write": {
+        "standard_ms": 44.545,
+        "candidate_ms": 41.759,
+        "ratio": 1.067,
+        "same_bytes": true
+      },
+      "query_pack": {
+        "standard_ms": 95.544,
+        "candidate_ms": 88.584,
+        "ratio": 1.079,
+        "same_bytes": true
+      }
+    },
+    {
+      "device": "cpu",
+      "torch": "2.14.0+cu130",
+      "tokens": 8193,
+      "rounds": 9,
+      "includes_attention_matmul": false,
+      "attention_heads": 64,
+      "head_size": 128,
+      "bf16_write": {
+        "standard_ms": 92.961,
+        "candidate_ms": 76.646,
+        "ratio": 1.213,
+        "same_bytes": true
+      },
+      "mixed_write": {
+        "standard_ms": 84.126,
+        "candidate_ms": 64.981,
+        "ratio": 1.295,
+        "same_bytes": true
+      },
+      "query_pack": {
+        "standard_ms": 215.044,
+        "candidate_ms": 192.003,
+        "ratio": 1.12,
+        "same_bytes": true
+      }
+    }
+  ]
+}
