@@ -61,3 +61,14 @@ With `--hybrid --cache-mib 512`, up to 512 MiB can be cached on each of the last
 Use a separate compatible Linux environment on an idle GPU with PyTorch, the cuDNN frontend and comfy-kitchen 0.2.45. Run `python attention_probe.py --tokens 177753 --report scratch-probe.json` from lab/. The probe compares BF16, FP8 and two Spark retention ratios on the same synthetic data, including layout conversion. No media input is read. See [MAGI-2 ComfyUI attention research](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/f11ff6f3f2950566ed26a1c3c7192b9f974c460b/ATTENTION.md) and [Comfy Kitchen](https://github.com/Comfy-Org/comfy-kitchen).
 
 Spark computes the selected blocks in full and summarizes the rest. The probe places non-video positions in a dense prefix and approximates the learned sink with a zero row. Neither its timings nor sampled numerical differences establish end-to-end speed or perceptual quality. The default video sampler keeps the existing guarded precision path.
+
+## Probe results on one RTX PRO 6000 96 GB
+
+[Three timings per kernel and sampled errors](../results/attention-synthetic.json) · PyTorch 2.15.0+cu134 · comfy-kitchen 0.2.45. Times are median seconds per attention call after warm-up, including conversion to the kernel layout.
+
+| Tokens | BF16 | FP8 | Spark 40% | Spark 30% | Spark 30% vs. FP8 |
+|---:|---:|---:|---:|---:|---:|
+| 177,753 | 2.647 | 1.547 | 0.890 | 0.718 | 2.16× |
+| 235,825 | 4.657 | 2.714 | 1.583 | 1.284 | 2.11× |
+
+On these synthetic rows the relative L2 error against BF16 was approximately 0.032 for FP8 and 0.49–0.55 for Spark. This includes differences in sink handling and grouping. It does not measure perceptual quality. Spark stays in the standalone benchmark. No end-to-end speedup is inferred.

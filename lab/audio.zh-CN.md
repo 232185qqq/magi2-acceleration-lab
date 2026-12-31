@@ -56,3 +56,14 @@ new_scene.py 和两个 V3 八步复现实验支持追加 `--direct-layout`。去
 在空闲的兼容 Linux GPU 上使用隔离环境，需匹配的 PyTorch、cuDNN 前端和 comfy-kitchen 0.2.45。运行命令示例为 `python attention_probe.py --tokens 177753 --report scratch-probe.json`。该报告比较同一组人造张量在 BF16、FP8、Spark 40% 与 30% 下的耗时，含布局转换。只测注意力，不读取用户素材。参考 [MAGI-2 ComfyUI 的后端说明](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/f11ff6f3f2950566ed26a1c3c7192b9f974c460b/ATTENTION.md)和 [Comfy Kitchen](https://github.com/Comfy-Org/comfy-kitchen)。
 
 Spark 只按保留比例精算部分块，其他块仍有汇总开销。探针使用近似的零值吸收项。非视频位置移到密集计算前缀。耗时与误差都不能当作整片表现。默认视频采样保持原有混合精度保护，不会启用这条探针。
+
+## RTX PRO 6000 96 GB 单卡探针结果
+
+[每种内核三次计时与抽样误差](../results/attention-synthetic.json) · PyTorch 2.15.0+cu134 · comfy-kitchen 0.2.45。表内为预热后三次单次注意力调用的中位秒数，含布局转换。
+
+| 序列长度 | BF16 | FP8 | Spark 40% | Spark 30% | Spark 30% 相对 FP8 |
+|---:|---:|---:|---:|---:|---:|
+| 177,753 | 2.647 | 1.547 | 0.890 | 0.718 | 2.16 倍 |
+| 235,825 | 4.657 | 2.714 | 1.583 | 1.284 | 2.11 倍 |
+
+合成数据抽样相对 BF16 的 L2 误差，FP8 约为 0.032，Spark 约为 0.49–0.55。该结果还包含吸收项处理和分组的差异，不能直接表示画质。Spark 仍限独立测试，尚无整片提速结论。

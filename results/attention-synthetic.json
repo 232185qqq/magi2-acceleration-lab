@@ -1,0 +1,101 @@
+{
+  "comfy_kitchen": "0.2.45",
+  "runs": [
+    {
+      "tokens": 177753,
+      "video": 172800,
+      "prefix": 4992,
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "synthetic": true,
+      "torch": "2.15.0+cu134",
+      "dense_bf16": {
+        "seconds": [
+          2.64041,
+          2.64693,
+          2.65306
+        ],
+        "median": 2.64693,
+        "peak_gib": 9.111,
+        "sample_error": 0.0
+      },
+      "dense_fp8": {
+        "seconds": [
+          1.54566,
+          1.54725,
+          1.54835
+        ],
+        "median": 1.54725,
+        "peak_gib": 9.117,
+        "sample_error": 0.032125
+      },
+      "spark_40": {
+        "seconds": [
+          0.89019,
+          0.89137,
+          0.89036
+        ],
+        "median": 0.89036,
+        "peak_gib": 8.169,
+        "sample_error": 0.490998
+      },
+      "spark_30": {
+        "seconds": [
+          0.71734,
+          0.71758,
+          0.71827
+        ],
+        "median": 0.71758,
+        "peak_gib": 8.174,
+        "sample_error": 0.548067
+      }
+    },
+    {
+      "tokens": 235825,
+      "video": 226800,
+      "prefix": 9088,
+      "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "synthetic": true,
+      "torch": "2.15.0+cu134",
+      "dense_bf16": {
+        "seconds": [
+          4.63912,
+          4.65667,
+          4.67234
+        ],
+        "median": 4.65667,
+        "peak_gib": 12.004,
+        "sample_error": 0.0
+      },
+      "dense_fp8": {
+        "seconds": [
+          2.70961,
+          2.71434,
+          2.71811
+        ],
+        "median": 2.71434,
+        "peak_gib": 12.01,
+        "sample_error": 0.032331
+      },
+      "spark_40": {
+        "seconds": [
+          1.58122,
+          1.58285,
+          1.58347
+        ],
+        "median": 1.58285,
+        "peak_gib": 10.885,
+        "sample_error": 0.48917
+      },
+      "spark_30": {
+        "seconds": [
+          1.2863,
+          1.2842,
+          1.28255
+        ],
+        "median": 1.2842,
+        "peak_gib": 10.89,
+        "sample_error": 0.545834
+      }
+    }
+  ]
+}
