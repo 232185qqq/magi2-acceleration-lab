@@ -10,6 +10,8 @@
 
 The GIF shows two short excerpts. Use the 720p files below to judge fine detail. In the first three seconds the accelerated run has stronger cyan shadows and more shimmer on the water. After the cut, compare hair, fingertips and wing edges. The close-ups are much closer in quality.
 
+**Audio scope.** The 720p samples and both films are silent. This [sampler](lab/quality720.py#L124-L139) updates audio latents alongside the picture. Our [export path](lab/quality720.py#L36-L91) decodes video only. Timings exclude waveform decoding and audio muxing.
+
 ## Four runs you can compare
 
 MAGI-2 482B MoE · RadixArk GPTQ INT4 V1 · 1280 × 720 · 25 fps · 250 frames · Wan decode · seed `796715211`. The two references condition the scene without fixing the first or last frame.
