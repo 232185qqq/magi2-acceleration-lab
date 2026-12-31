@@ -6,18 +6,7 @@ import hashlib, time, gc, torch
 from nightio import Double
 from mixed_io import load
 
-def layout(disk, gpu, normal=False):
-    all_disk=sorted(disk)
-    assert len(set(all_disk))==len(all_disk)==18
-    assert sorted(gpu)==all_disk[:3]
-    tail=all_disk[3:]
-    assert tail==list(range(tail[0],tail[0]+15))
-    blocks=([5,6,7,8,9] if normal else [2,4,7,9,12])
-    host=[tail[i] for i in blocks]
-    stream=[i for i in tail if i not in host]
-    if not normal:
-        assert all(y-x>=3 for x,y in zip(stream,stream[2:]))
-    return host,stream
+from startup_layout import layout
 
 def balance(w,engine,normal=False):
     assert w.A in (4,5) and w.avail()>16.75 and w.pipe.src is None

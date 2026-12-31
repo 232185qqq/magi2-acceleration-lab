@@ -1,5 +1,11 @@
 # Releases · 版本记录
 
+## Unreleased · Audio and cold start
+
+- Add a separate eight-step scene runner, EAR stereo decoding, lossless video remux checks and CUDA attention timing.
+- Add opt-in direct expert placement and offline tests. Historical measurements and videos are unchanged. No direct-start GPU speedup is claimed.
+- 新增独立有声入口与冷启动直载选项。原始对比数据不变。
+
 ## v1.2.0 · English benchmark edition / 英文版
 
 - Rebuilt 59 English chapters from 206 distinct source variants. Preserved the Chinese edition, original prompts and measurements.

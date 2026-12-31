@@ -77,9 +77,12 @@ def run(w,data):
   h['guard_src']=hashlib.sha256(Path(qfast_attn.__file__).read_bytes()).hexdigest()
   mark()
   swap(w,gpu)
-  c=make(w,key,seed,steps,shift,[])
+  frames=data.get('output_frames',250)
+  c=make(w,key,seed,steps,shift,[],frames=frames)
   tail.schedule(c,data['indices'],shift,steps,w.m.config.time_channel_dim,dn.sinusoidal_embedding_1d)
   clean()
+  engine.valid_tokens=c.inputs['valid']
+  engine.requested_slab=data.get('cache_mib',128)
   engine.prepare(gpu)
   h['ram_changes']=engine.history
   h['bank']=dict(chunk_MiB=engine.slab>>20,network_workers=9,disk_workers=4,slots=2)
@@ -93,7 +96,7 @@ def run(w,data):
    h['condition_hash']=info['result']['digest']
    h['input_refs']=json.loads((w.R/(key+'.meta.json')).read_text())['images']
    h['scales']=weights
-   h['fps']=25;h['frames']=250;h['grid']=[63,45,80]
+   h['fps']=25;h['frames']=frames;h['grid']=list(c.grid)
    offset=tail.load(c,folder,h,parent) if parent else 0
    if offset:
     # tail.load validates the source digest, model, conditions, reference
@@ -163,14 +166,14 @@ def run(w,data):
    qjoint_state.record(folder,h,audio_end)
    del audio_end
    h['predecode']=time.monotonic()-start
-   decode(w,video,folder/'clip.mp4')
+   decode(w,video,folder/'clip.mp4',frames=frames)
    h['elapsed']=time.monotonic()-start
    h['with_encoding']=h['elapsed']+h['encoding']
    h['first_total']=time.time()-h['start']
    h['run_kind']='wide' if data.get('double') else 'mixed'
    h['turbo_seconds']=h['elapsed']-h['predecode']
    mark()
-   if data.get('full',True):trywan(w,video,folder,h)
+   if data.get('full',True):trywan(w,video,folder,h,frames=frames)
    h['real_elapsed']=time.monotonic()-start
    h['adjusted_seconds']=h['with_encoding']+h['inherited_seconds']
    h['passed']=h['adjusted_seconds']<=h['budget']

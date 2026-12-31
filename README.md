@@ -12,6 +12,8 @@ The GIF shows two short excerpts. Use the 720p files below to judge fine detail.
 
 **Audio scope.** The 720p samples and both films are silent. This [sampler](lab/quality720.py#L124-L139) updates audio latents alongside the picture. Our [export path](lab/quality720.py#L36-L91) decodes video only. Timings exclude waveform decoding and audio muxing.
 
+[Try native stereo export and optional direct expert loading](lab/audio.md) for new eight-step runs. The new flags have separate validation notes.
+
 ## Four runs you can compare
 
 MAGI-2 482B MoE · RadixArk GPTQ INT4 V1 · 1280 × 720 · 25 fps · 250 frames · Wan decode · seed `796715211`. The two references condition the scene without fixing the first or last frame.

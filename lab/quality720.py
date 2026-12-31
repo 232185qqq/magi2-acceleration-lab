@@ -33,7 +33,7 @@ import contextlib
 import nightadapter as dmd
 import flash_core,nightflash
 from types import SimpleNamespace as NS
-def decode(w,z,output):
+def decode(w,z,output,frames=250):
  m=Magi2BaseTurboLoader.load_vae(Path('model/turbo_vae')).eval().requires_grad_(False).to(device='cuda',dtype=torch.bfloat16)
  cfg=Magi2BasePipelineConfig()
  z=z.unsqueeze(0).to(next(m.parameters()))
@@ -41,13 +41,16 @@ def decode(w,z,output):
  with use_vae_decode_quality(m,'high'):
   pix=m.decode((z/scale+shift).to(z.dtype),group=None,return_uint8_thwc=True)
   rgb=_video_frames(pix,25.0)
+  if frames==188:
+   assert len(rgb)==190
+   rgb=rgb[:frames]
  n,h,x,c=rgb.shape
- assert n==250 and c==3 and (x,h) in ((960,544),(1280,720)) and rgb[::8].std()>1 and (rgb[0]!=rgb[-1]).any()
+ assert n==frames and c==3 and (x,h) in ((960,544),(1280,720)) and rgb[::8].std()>1 and (rgb[0]!=rgb[-1]).any()
  tmp=output.with_suffix('.tmp.mp4')
  subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{x}x{h}','-r','25','-i','pipe:','-vf','crop=960:540:0:2' if h==544 else 'scale=in_range=full:out_range=limited:out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','10','-pix_fmt','yuv420p','-movflags','+faststart',str(tmp)],input=rgb.tobytes(),check=True)
  tmp.replace(output)
  return output.stat().st_size
-def full_decode(w,video,output,precision='float'):
+def full_decode(w,video,output,precision='float',frames=250):
  from sglang.multimodal_gen.runtime.models.vaes.wanvae import AutoencoderKLWan
  from sglang.multimodal_gen.configs.models.vaes.magi2 import Magi2VideoVAEConfig
  from sglang.multimodal_gen.runtime.loader.component_loaders.magi2_loader import remap_wan_pth_state_dict
@@ -69,10 +72,14 @@ def full_decode(w,video,output,precision='float'):
  w.report('WAN full decode',x.dtype,tuple(x.shape))
  with use_vae_decode_quality(m,'high'):
   pixels=m.decode(x)
- assert tuple(pixels.shape)==(1,3,249,720,1280) and torch.isfinite(pixels[:,:,::4]).all()
+ assert frames in (188,250)
+ assert tuple(pixels.shape)==(1,3,189 if frames==188 else 249,720,1280) and torch.isfinite(pixels[:,:,::4]).all()
  rgb=_video_frames(pixels,25.0)
+ if frames==188:
+  assert len(rgb)==190
+  rgb=rgb[:frames]
  del pixels,m
- assert rgb.shape==(250,720,1280,3) and rgb[::9].std()>3
+ assert rgb.shape==(frames,720,1280,3) and rgb[::9].std()>3
  tmp=output.with_suffix('.tmp.mp4')
  proc=subprocess.Popen(['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1280x720','-r','25','-i','pipe:','-an','-vf','scale=in_range=full:out_range=limited:out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','10','-pix_fmt','yuv420p','-movflags','+faststart',str(tmp)],stdin=subprocess.PIPE)
  try:
@@ -83,10 +90,10 @@ def full_decode(w,video,output,precision='float'):
  assert status==0 and tmp.stat().st_size>90000
  tmp.replace(output)
  return output.stat().st_size
-def trywan(w,z,folder,h):
+def trywan(w,z,folder,h,frames=250):
  t=time.monotonic();clean()
  try:
-  size=full_decode(w,z,folder/'wan.mp4')
+  size=full_decode(w,z,folder/'wan.mp4',frames=frames)
   h.update(wan_bytes=size,wan=True)
  except Exception as err:
   import traceback
@@ -94,13 +101,14 @@ def trywan(w,z,folder,h):
   h.update(wan=False,wan_error=str(err)[:240])
  clean()
  h['wan_seconds']=time.monotonic()-t
-def make(w,key,seed,steps,shift,indices):
- grid=(63,45,80);count=2
+def make(w,key,seed,steps,shift,indices,frames=250):
+ assert frames in (188,250)
+ grid=(48 if frames==188 else 63,45,80);count=2
  textfile=w.R/(key+'.text.safetensors')
  text=load_file(textfile)['text'].cuda().float()
  images=references(w,key,count)
  clean()
- v=math.prod(grid);al=math.ceil(10*44100/1024)
+ v=math.prod(grid);al=math.ceil((4*grid[0]-2)*44100/(25*1024))
  secs=dn._clip_seconds(grid,al,25.0)
  refs=list(dn._reference_rows({'ref_images':images},len(text),secs))
  assert len(refs)==count and all(tag==0 for tag,_,_ in refs)

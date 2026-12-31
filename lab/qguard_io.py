@@ -49,10 +49,13 @@ class Bank(Wide):
             self.w.report('bank available GiB',self.w.avail())
         super().prepare(gpu)
         total=torch.cuda.get_device_properties(0).total_memory/2**30
-        peak=max(88.5,torch.cuda.max_memory_allocated()/2**30)
-        # Leave at least four GiB on top of the measured working set.
-        if total-peak>=6.1 and torch.cuda.mem_get_info()[0]>(8<<30):
-            size=128<<20
+        from cache_budget import slab_mib
+        free=torch.cuda.mem_get_info()[0]/2**30
+        peak=torch.cuda.max_memory_allocated()/2**30
+        mb=slab_mib(getattr(self,'valid_tokens',0),total,free,peak,
+                    getattr(self,'requested_slab',128))
+        if mb:
+            size=mb<<20
             assert len(self.ids)==10
             try:
                 self.bank=torch.empty((8,size),dtype=torch.uint8,device='cuda')

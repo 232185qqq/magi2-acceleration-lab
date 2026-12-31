@@ -82,9 +82,14 @@ load_dense()
 paths={i:P/f'experts-{i:02d}.safetensors' for i in range(2,38)}
 for i,p in paths.items():assert p.stat().st_size>6.56*G
 disk=list(range(2,20) if A==4 else range(20,38))
-gpu=disk[:8]
-host=disk[8:13]
-stream=disk[13:]
+from startup_layout import initial, checked_host
+direct=os.environ.get('MAGI_LAB_DIRECT')=='1'
+if direct and A!=5:raise ValueError('Unexpected worker layout')
+gpu,host,stream=initial(disk,direct)
+state['direct_layout']=direct
+state['startup_experts']=gpu+host
+if direct:
+ from mixed_io import load as read_host
 ram=[i for i in paths if i not in disk]
 sources={}
 for i in gpu+host:
@@ -96,6 +101,9 @@ for i in gpu+host:
   torch.cuda.synchronize()
   expert(i)._gptq_int4=Magi2GptqExperts(vals)
   del vals
+ elif direct:
+  with cf.ThreadPoolExecutor(4) as readers:
+   sources[i]=checked_host(p,i,values,allocate=torch.empty_like,reader=read_host,pool=readers)
  else:sources[i]=tuple(t.clone() for t in values)
  del values
  advise(p)
