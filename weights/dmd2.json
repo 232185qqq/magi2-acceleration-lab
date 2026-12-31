@@ -1,0 +1,16 @@
+{
+  "v3": {
+    "filename": "dmd2-v3-g0042.safetensors",
+    "path": "loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+    "revision": "07b64bd1a3f910c009a642e51affde25d1b72329",
+    "size": 113280072,
+    "sha256": "585b6825aece1ddd41f399cbbce8c6ce0b1e72c09ab2717adb2a31f92e521091"
+  },
+  "v4": {
+    "filename": "dmd2-v4-g0120.safetensors",
+    "path": "loras/magi2_dmd2_v4_4-6step_WIP_g0120.safetensors",
+    "revision": "b50c16ad2c72c1dc53d5de14fa3e7f89f14cc73c",
+    "size": 240699960,
+    "sha256": "e198caa3ecdb6d060848178d4d678e0f052827eafc632502df1edb4aa67b990c"
+  }
+}

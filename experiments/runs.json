@@ -1,0 +1,7043 @@
+[
+  {
+    "round": 1,
+    "label": "q01-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "关闭加速 LoRA，使用 16 步 Euler 采样。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R01.txt",
+    "prompt_sha256": "a7790fe3283c37f751994663ab873ea618c2843c958f08523447ace4d178dd86",
+    "parameters": {
+      "seed": 1455010207,
+      "label": "q01-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 1455010207,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.103,
+      "prep": 76.77531495400035,
+      "predecode": 4767.3090396359985,
+      "encoding": 239.74775862693787,
+      "turbo_seconds": 11.09191550900141,
+      "wan_seconds": 57.0878476450016,
+      "wan": true,
+      "real_elapsed": 4835.489854469,
+      "wan_total_seconds": 5064.1446,
+      "per_step": [
+        {
+          "seconds": 308.04853410299984,
+          "scale": 0,
+          "modules": 0,
+          "wait": 48.187,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 290.13850437200017,
+          "scale": 0,
+          "modules": 0,
+          "wait": 29.43,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 290.4855673400016,
+          "scale": 0,
+          "modules": 0,
+          "wait": 29.928,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 289.837038742,
+          "scale": 0,
+          "modules": 0,
+          "wait": 29.345,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 288.0415991990012,
+          "scale": 0,
+          "modules": 0,
+          "wait": 27.278,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 295.6914745270042,
+          "scale": 0,
+          "modules": 0,
+          "wait": 35.299,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 295.86106494499836,
+          "scale": 0,
+          "modules": 0,
+          "wait": 35.539,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 296.59319329199934,
+          "scale": 0,
+          "modules": 0,
+          "wait": 36.143,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 289.16879599200183,
+          "scale": 0,
+          "modules": 0,
+          "wait": 28.738,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 290.29513202400267,
+          "scale": 0,
+          "modules": 0,
+          "wait": 29.864,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 291.89965541600395,
+          "scale": 0,
+          "modules": 0,
+          "wait": 31.588,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 295.51928882899665,
+          "scale": 0,
+          "modules": 0,
+          "wait": 35.275999999999996,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 288.48320079300174,
+          "scale": 0,
+          "modules": 0,
+          "wait": 28.362000000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 296.66563774500537,
+          "scale": 0,
+          "modules": 0,
+          "wait": 36.29,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 290.3805980859979,
+          "scale": 0,
+          "modules": 0,
+          "wait": 30.195999999999998,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 291.3676989089945,
+          "scale": 0,
+          "modules": 0,
+          "wait": 31.299,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "e50dadbd4c7aace5e03b47be9c689913f2468177e654b7f8bb5b12d8124110b1"
+    }
+  },
+  {
+    "round": 1,
+    "label": "q01-v3-8plus1",
+    "completed": true,
+    "description": {
+      "title": "8+1 步",
+      "short": "8+1 步",
+      "memo": "前 7 步使用 DMD2 V3，第 8 步降至 0.75，增加一次不施加 LoRA 的末段计算。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R01.txt",
+    "prompt_sha256": "a7790fe3283c37f751994663ab873ea618c2843c958f08523447ace4d178dd86",
+    "parameters": {
+      "seed": 1455010207,
+      "label": "q01-v3-8plus1",
+      "steps": 9,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        15,
+        16
+      ],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.75,
+        0
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 1,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true
+    },
+    "measured": {
+      "steps": 9,
+      "seed": 1455010207,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.75,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 39.17013736499939,
+      "predecode": 2664.2165379310027,
+      "encoding": 179.44134998321533,
+      "turbo_seconds": 10.818668734995299,
+      "wan_seconds": 49.009077996001,
+      "wan": true,
+      "real_elapsed": 2724.0460900420003,
+      "wan_total_seconds": 2892.667,
+      "per_step": [
+        {
+          "seconds": 301.1126469360024,
+          "scale": 1,
+          "modules": 144,
+          "wait": 34.345,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 292.20663573899947,
+          "scale": 1,
+          "modules": 144,
+          "wait": 25.349,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 295.0543999500005,
+          "scale": 1,
+          "modules": 144,
+          "wait": 31.227,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 287.5135156230026,
+          "scale": 1,
+          "modules": 144,
+          "wait": 23.105,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 286.91978875800123,
+          "scale": 1,
+          "modules": 144,
+          "wait": 22.512999999999998,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 286.5470069170042,
+          "scale": 1,
+          "modules": 144,
+          "wait": 22.325,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 290.05672375200083,
+          "scale": 1,
+          "modules": 144,
+          "wait": 24.753,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 291.4669371609998,
+          "scale": 0.75,
+          "modules": 144,
+          "wait": 21.829,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        },
+        {
+          "seconds": 288.4369380499993,
+          "scale": 0,
+          "modules": 144,
+          "wait": 20.63,
+          "gpu": 3,
+          "ram": 23,
+          "network": 31.5
+        }
+      ],
+      "wan_sha256": "1bcb3675e5ccd5b78d1424bb0a764b9c803f01b043539eab1be57f8b01637d5f"
+    }
+  },
+  {
+    "round": 1,
+    "label": "q01-v3-control8",
+    "completed": true,
+    "description": {
+      "title": "标准加速 8 步",
+      "short": "标准 8 步",
+      "memo": "DMD2 V3 贯穿全部 8 步，权重 1。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R01.txt",
+    "prompt_sha256": "a7790fe3283c37f751994663ab873ea618c2843c958f08523447ace4d178dd86",
+    "parameters": {
+      "seed": 1455010207,
+      "label": "q01-v3-control8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "save_at": 7
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 1455010207,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 135.30299596900295,
+      "predecode": 2312.211698624,
+      "encoding": 179.44134998321533,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.283484864005004,
+      "wan_seconds": 49.52372675899824,
+      "wan": true,
+      "real_elapsed": 2373.020630306004,
+      "wan_total_seconds": 2541.1768,
+      "per_step": [
+        {
+          "seconds": 289.35836190999544,
+          "scale": 1,
+          "modules": 144,
+          "wait": 17.413999999999998,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.08889147199807,
+          "scale": 1,
+          "modules": 144,
+          "wait": 3.32,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.2771616250029,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.0727504489987,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.21,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.4116273799955,
+          "scale": 1,
+          "modules": 144,
+          "wait": 2.991,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.8926940110032,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.411,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.3486004340011,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.344,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 274.36113413600106,
+          "scale": 1,
+          "modules": 144,
+          "wait": 9.749,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "6c243f6b87985b1e32fdbe3349920848d3f95f5b7750f6adb74d59ef02260270"
+    }
+  },
+  {
+    "round": 1,
+    "label": "q01-v3-7plus1",
+    "completed": true,
+    "description": {
+      "title": "7+1 步",
+      "short": "7+1 步",
+      "memo": "复用同组的 7 次计算，拉长倒数第二步，末次禁用加速 LoRA。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R01.txt",
+    "prompt_sha256": "a7790fe3283c37f751994663ab873ea618c2843c958f08523447ace4d178dd86",
+    "parameters": {
+      "seed": 1455010207,
+      "label": "q01-v3-7plus1",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14.625,
+        16
+      ],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "save_at": 0,
+      "parent": "q01-v3-control8",
+      "resident": true
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 1455010207,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "flash",
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.3969072103500366,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 40.54788450700289,
+      "predecode": 333.1565830719992,
+      "encoding": 179.44134998321533,
+      "reused": 7,
+      "inherited_seconds": 1898.450087280995,
+      "parent": "q01-v3-control8",
+      "turbo_seconds": 10.690482028003316,
+      "wan_seconds": 49.91688363499998,
+      "wan": true,
+      "real_elapsed": 393.7649557149998,
+      "wan_total_seconds": 2460.9649,
+      "per_step": [
+        {
+          "seconds": 289.35836190999544,
+          "scale": 1,
+          "modules": 144,
+          "wait": 17.413999999999998,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.08889147199807,
+          "scale": 1,
+          "modules": 144,
+          "wait": 3.32,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.2771616250029,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.0727504489987,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.21,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.4116273799955,
+          "scale": 1,
+          "modules": 144,
+          "wait": 2.991,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.8926940110032,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.411,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.3486004340011,
+          "scale": 1,
+          "modules": 144,
+          "wait": 0.344,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 290.8251619389994,
+          "scale": 0,
+          "modules": 144,
+          "wait": 27.61,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "364ea2d567a438ce81ca5b2acfb0154e8263026e3dbcacb454da6afc4b5ed4b6"
+    }
+  },
+  {
+    "round": 2,
+    "label": "q02-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "用第二轮的新种子和相同的双参考重新测试全程无 LoRA 的 16 步原生采样。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R02.txt",
+    "prompt_sha256": "6e9176765201d9d2568b958c311fb4833151dd99f2db7121548407109ef26ee2",
+    "parameters": {
+      "seed": 13960159,
+      "label": "q02-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 13960159,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.103,
+      "prep": 187.55851736300247,
+      "predecode": 4540.783106085,
+      "encoding": 236.1637146472931,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.976757203003217,
+      "wan_seconds": 50.803436039997905,
+      "wan": true,
+      "real_elapsed": 4602.565029677004,
+      "wan_total_seconds": 4827.7503,
+      "per_step": [
+        {
+          "seconds": 294.03384232499957,
+          "scale": 0,
+          "modules": 0,
+          "wait": 34.999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 269.89163734199974,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.6530000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.80800655899657,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.597,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.0256237920039,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.642,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 281.5610852559985,
+          "scale": 0,
+          "modules": 0,
+          "wait": 20.425,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.5213033170003,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.918,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.1783250139997,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.347,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 277.5525803930068,
+          "scale": 0,
+          "modules": 0,
+          "wait": 16.354,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.1840458029983,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.055,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 264.83945821400266,
+          "scale": 0,
+          "modules": 0,
+          "wait": 2.145,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.28545906399813,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.46,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.2058154100014,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.0540000000000003,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.09331484200084,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.808999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.8372364280003,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.265,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 279.6054483709959,
+          "scale": 0,
+          "modules": 0,
+          "wait": 18.475,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.5755543310006,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.386,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "e318df95198c91dc9cfe6b0af1e8a2e850802ce9a165a961b16f1d99230bfe87"
+    }
+  },
+  {
+    "round": 2,
+    "label": "q02-base8",
+    "completed": true,
+    "description": {
+      "title": "标准加速 8 步",
+      "short": "标准 8 步",
+      "memo": "V3 权重 1，交错预读，cuDNN 注意力。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R02.txt",
+    "prompt_sha256": "6e9176765201d9d2568b958c311fb4833151dd99f2db7121548407109ef26ee2",
+    "parameters": {
+      "seed": 13960159,
+      "label": "q02-base8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 5
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 13960159,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 15.265318441001,
+      "predecode": 2105.527820192001,
+      "encoding": 218.70028018951416,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.771865634000278,
+      "wan_seconds": 48.817429500995786,
+      "wan": true,
+      "real_elapsed": 2165.1186945570007,
+      "wan_total_seconds": 2373.0455,
+      "per_step": [
+        {
+          "seconds": 293.3797421919953,
+          "scale": 1,
+          "modules": 144,
+          "wait": 32.436,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.31903346900071,
+          "scale": 1,
+          "modules": 144,
+          "wait": 5.8420000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.6501293609981,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.225,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.4793511820026,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.513,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 259.91627304300346,
+          "scale": 1,
+          "modules": 144,
+          "wait": 9.488,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.76248125100392,
+          "scale": 1,
+          "modules": 144,
+          "wait": 4.938000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 254.87679335899884,
+          "scale": 1,
+          "modules": 144,
+          "wait": 6.342,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.2695675490031,
+          "scale": 1,
+          "modules": 144,
+          "wait": 4.724,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "f2b5a8bcebe9557a2bb0cc60d7386262ac51a8f30b6121c90864967003d55572"
+    }
+  },
+  {
+    "round": 2,
+    "label": "q02-balance8",
+    "completed": true,
+    "description": {
+      "title": "均衡 8 步",
+      "short": "均衡 8 步",
+      "memo": "保留前 5 步，重分配最后 3 步的时间点，加速权重依次降至 0.95、0.70、0.20。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R02.txt",
+    "prompt_sha256": "6e9176765201d9d2568b958c311fb4833151dd99f2db7121548407109ef26ee2",
+    "parameters": {
+      "seed": 13960159,
+      "label": "q02-balance8",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10.625,
+        12.875,
+        14.5,
+        16
+      ],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.95,
+        0.7,
+        0.2
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0,
+      "parent": "q02-base8"
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 13960159,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "cudnn",
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.95,
+        0.7,
+        0.2
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.7797927260398865,
+        0.6294963955879211,
+        0.41999998688697815,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 10.941053613001714,
+      "predecode": 792.6025647839997,
+      "encoding": 218.70028018951416,
+      "reused": 5,
+      "inherited_seconds": 1323.7445292470002,
+      "parent": "q02-base8",
+      "turbo_seconds": 10.69821379500354,
+      "wan_seconds": 48.0495716689984,
+      "wan": true,
+      "real_elapsed": 851.3513676080038,
+      "wan_total_seconds": 2383.0969,
+      "per_step": [
+        {
+          "seconds": 293.3797421919953,
+          "scale": 1,
+          "modules": 144,
+          "wait": 32.436,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.31903346900071,
+          "scale": 1,
+          "modules": 144,
+          "wait": 5.8420000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.6501293609981,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.225,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.4793511820026,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.513,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 259.91627304300346,
+          "scale": 1,
+          "modules": 144,
+          "wait": 9.488,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.1568302500018,
+          "scale": 0.95,
+          "modules": 144,
+          "wait": 26.964,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.08128746800503,
+          "scale": 0.7,
+          "modules": 144,
+          "wait": 3.149,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.9776775520004,
+          "scale": 0.2,
+          "modules": 144,
+          "wait": 5.852,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "d77ef7d7a122e4157cc748cf1dbd7e0b7a9c2d52a41387f666332b4a55aab6e0"
+    }
+  },
+  {
+    "round": 2,
+    "label": "q02-fine9",
+    "completed": true,
+    "description": {
+      "title": "精细 9 步",
+      "short": "精细 9 步",
+      "memo": "沿用 5 步，后 4 步逐段减弱蒸馏权重，增加低噪声阶段的采样密度。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R02.txt",
+    "prompt_sha256": "6e9176765201d9d2568b958c311fb4833151dd99f2db7121548407109ef26ee2",
+    "parameters": {
+      "seed": 13960159,
+      "label": "q02-fine9",
+      "steps": 9,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        11.875,
+        13.5,
+        14.875,
+        16
+      ],
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.97,
+        0.85,
+        0.6,
+        0.15
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 1,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0,
+      "parent": "q02-base8"
+    },
+    "measured": {
+      "steps": 9,
+      "seed": 13960159,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "cudnn",
+      "scales": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0.97,
+        0.85,
+        0.6,
+        0.15
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.7085889577865601,
+        0.5645161271095276,
+        0.3461538553237915,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 10.91894315299578,
+      "predecode": 1033.655990277999,
+      "encoding": 218.70028018951416,
+      "reused": 5,
+      "inherited_seconds": 1323.7445292470002,
+      "parent": "q02-base8",
+      "turbo_seconds": 10.8249363549985,
+      "wan_seconds": 49.107870604995696,
+      "wan": true,
+      "real_elapsed": 1093.5897811479954,
+      "wan_total_seconds": 2625.2087,
+      "per_step": [
+        {
+          "seconds": 293.3797421919953,
+          "scale": 1,
+          "modules": 144,
+          "wait": 32.436,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.31903346900071,
+          "scale": 1,
+          "modules": 144,
+          "wait": 5.8420000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.6501293609981,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.225,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.4793511820026,
+          "scale": 1,
+          "modules": 144,
+          "wait": 8.513,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 259.91627304300346,
+          "scale": 1,
+          "modules": 144,
+          "wait": 9.488,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.7246711119951,
+          "scale": 0.97,
+          "modules": 144,
+          "wait": 20.103,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.63677752699732,
+          "scale": 0.85,
+          "modules": 144,
+          "wait": 3.034,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.5520437160012,
+          "scale": 0.6,
+          "modules": 144,
+          "wait": 1.235,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.57724663700355,
+          "scale": 0.15,
+          "modules": 144,
+          "wait": 0.101,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "d098e3e59e56e475c85ce4a1eb8b5aa7442de4dcadf676399dedc7b05a342e02"
+    }
+  },
+  {
+    "round": 3,
+    "label": "q03-soft8",
+    "completed": true,
+    "description": {
+      "title": "低权重 8 步",
+      "short": "低权重 8 步",
+      "memo": "全 8 步采用 DMD2 V3 权重 0.80，保持标准时间点。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R03.txt",
+    "prompt_sha256": "da0067d999ac99c9e149bd39b29217ffcc03f7b13f8e6ff485b9ee37451e4eb3",
+    "parameters": {
+      "seed": 385353749,
+      "label": "q03-soft8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 2
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 385353749,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.215,
+      "prep": 14.7569633039966,
+      "predecode": 2087.4058866339983,
+      "encoding": 196.23777532577515,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.675447282999812,
+      "wan_seconds": 48.22992233400146,
+      "wan": true,
+      "real_elapsed": 2146.312888099994,
+      "wan_total_seconds": 2331.8736,
+      "per_step": [
+        {
+          "seconds": 282.90642687599757,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 27.157,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.49143738899875,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.109,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.2943071510017,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.55,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.6349604019997,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 4.5120000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 258.161496505003,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.434000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.45828880399495,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 6.339,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 259.12582698799815,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.699,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.2791563100036,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 7.0760000000000005,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "5d4121553f1567d186ffaac0b93c858b3241fd4a358b2f68df28459072a258c7"
+    }
+  },
+  {
+    "round": 3,
+    "label": "q03-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "延续 INT4 主干和全 16 步 Euler，关闭加速 LoRA。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R03.txt",
+    "prompt_sha256": "da0067d999ac99c9e149bd39b29217ffcc03f7b13f8e6ff485b9ee37451e4eb3",
+    "parameters": {
+      "seed": 385353749,
+      "label": "q03-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 385353749,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.109,
+      "prep": 43.671098204999,
+      "predecode": 4367.769784896998,
+      "encoding": 236.37349557876587,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.152978304002318,
+      "wan_seconds": 51.34609066700068,
+      "wan": true,
+      "real_elapsed": 4430.271208437,
+      "wan_total_seconds": 4655.4894,
+      "per_step": [
+        {
+          "seconds": 295.8855632920022,
+          "scale": 0,
+          "modules": 0,
+          "wait": 36.897999999999996,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 265.2948900920019,
+          "scale": 0,
+          "modules": 0,
+          "wait": 2.666,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.76409274499747,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.86,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.0181883680052,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.35,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.0888890790011,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.1350000000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.56751411199366,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.326,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.69642918599857,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.66,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.9474654079968,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.718,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.7891978330008,
+          "scale": 0,
+          "modules": 0,
+          "wait": 2.906,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.5845404499996,
+          "scale": 0,
+          "modules": 0,
+          "wait": 2.859,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.56911945800675,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.351,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.09779251000145,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.535,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.2548875260036,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.465,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.80528920899815,
+          "scale": 0,
+          "modules": 0,
+          "wait": 9.741999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.49744817199826,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.766,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.1997886809986,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.824,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "4163902feb1ac574553c876d87095441eefbef5d2c218a988cac14da63dd073a"
+    }
+  },
+  {
+    "round": 3,
+    "label": "q03-flow8",
+    "completed": true,
+    "description": {
+      "title": "多步校正 8 步",
+      "short": "多步校正 8 步",
+      "memo": "全程使用同一组权重 0.80，利用前一次预测修正中段轨迹，单帧潜变量相对均方根改动限制在 2.5% 以内。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R03.txt",
+    "prompt_sha256": "da0067d999ac99c9e149bd39b29217ffcc03f7b13f8e6ff485b9ee37451e4eb3",
+    "parameters": {
+      "seed": 385353749,
+      "label": "q03-flow8",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0,
+      "parent": "q03-soft8",
+      "gain": 0.22,
+      "bound": 0.025
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 385353749,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.255,
+      "prep": 10.758526790996257,
+      "predecode": 1549.0923145579945,
+      "encoding": 196.23777532577515,
+      "reused": 2,
+      "inherited_seconds": 535.3978642649963,
+      "parent": "q03-soft8",
+      "turbo_seconds": 10.94881994100433,
+      "wan_seconds": 48.54746653600159,
+      "wan": true,
+      "real_elapsed": 1608.589626324996,
+      "wan_total_seconds": 2329.2754,
+      "per_step": [
+        {
+          "seconds": 282.90642687599757,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 27.157,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.49143738899875,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.109,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.23084661900066,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 24.136,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.46749971900135,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 2.156,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.60030721400108,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.748,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.9876740999971,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.81779764000385,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 6.976,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 254.45365805700567,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 5.584,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "73f97f0db4e7da06b54496fdcfe3d89048bd605febe3363633026c746562ebd2"
+    }
+  },
+  {
+    "round": 4,
+    "label": "q04-steady8",
+    "completed": true,
+    "description": {
+      "title": "低权重 8 步",
+      "short": "低权重 8 步",
+      "memo": "全程 LoRA 权重 0.80，采用 cuDNN BF16 注意力。作为同组混合精度的参照。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R04.txt",
+    "prompt_sha256": "483e39b97cd0ee6a325c6339bc5cef56a7e15111674b8c22b52ebdefac21caff",
+    "parameters": {
+      "seed": 289875225,
+      "label": "q04-steady8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 5
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 289875225,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.212,
+      "prep": 14.700372371000412,
+      "predecode": 2069.3383858950037,
+      "encoding": 197.14190244674683,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.665098634002788,
+      "wan_seconds": 47.92032737999398,
+      "wan": true,
+      "real_elapsed": 2127.925560528005,
+      "wan_total_seconds": 2314.4006,
+      "per_step": [
+        {
+          "seconds": 286.1790351460004,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 29.717,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.2326179379961,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.67,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.8495804539998,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.027,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.50101280400122,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.629,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.6302254560069,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 7.2490000000000006,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.93673184199724,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.793,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.81652221600234,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.97324210700026,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.5060000000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "9b1882f3eea23a2d316786268acb4a4a7eced3bee543db6cc2088dbe59d76518"
+    }
+  },
+  {
+    "round": 4,
+    "label": "q04-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "第四轮同一组双参考。INT4 主干，关闭加速 LoRA，原生 Euler 16 步。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R04.txt",
+    "prompt_sha256": "483e39b97cd0ee6a325c6339bc5cef56a7e15111674b8c22b52ebdefac21caff",
+    "parameters": {
+      "seed": 289875225,
+      "label": "q04-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 289875225,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.107,
+      "prep": 43.40584485600266,
+      "predecode": 4396.195950087,
+      "encoding": 240.7002866268158,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.192765255997074,
+      "wan_seconds": 51.21149736499501,
+      "wan": true,
+      "real_elapsed": 4458.601341677,
+      "wan_total_seconds": 4688.1077,
+      "per_step": [
+        {
+          "seconds": 300.5695524979965,
+          "scale": 0,
+          "modules": 0,
+          "wait": 41.488,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 271.6424101579978,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.18,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.61567991800257,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.353,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 264.78642361899983,
+          "scale": 0,
+          "modules": 0,
+          "wait": 1.995,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.2665016300016,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.027000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 265.4589894949968,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.356,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.6563300830021,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.003,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.47352215200226,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.066,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 276.02289803200256,
+          "scale": 0,
+          "modules": 0,
+          "wait": 14.629,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.6561748879976,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.988999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.0991426439941,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.15,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.44395548800094,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.454,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.9764404939997,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.009,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.62145424599294,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.918,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.1899614299982,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.024,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.194533245005,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.692,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "a812c98c31680325dd72d336a9d5d83a40a51ea7af7da285e08fb075a6fae59f"
+    }
+  },
+  {
+    "round": 4,
+    "label": "q04-mix8",
+    "completed": true,
+    "description": {
+      "title": "混合精度 8 步",
+      "short": "混合精度 8 步",
+      "memo": "相同的 0.80 权重与 8 个时间点。首末步及各步首尾两层保留 BF16，中间段用真实输入逐层抽查，误差超限则改回 BF16。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R04.txt",
+    "prompt_sha256": "483e39b97cd0ee6a325c6339bc5cef56a7e15111674b8c22b52ebdefac21caff",
+    "parameters": {
+      "seed": 289875225,
+      "label": "q04-mix8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 289875225,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.212,
+      "prep": 4.825383310999314,
+      "predecode": 1774.8506736879935,
+      "encoding": 197.14190244674683,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.726240043004509,
+      "wan_seconds": 47.803947603999404,
+      "wan": true,
+      "real_elapsed": 1833.3823900049974,
+      "wan_total_seconds": 2019.7965,
+      "per_step": [
+        {
+          "seconds": 270.8147702130009,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 24.172,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 236.74428713900124,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 27.257,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 211.60580722000304,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 32.921,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.78452555599506,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 16.273,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 197.72974544599856,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 21.443,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 197.33425357899978,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 15.655,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 210.20784553200065,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 32.37,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.21806464199472,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "83ad170263f6e1cc7ad3945f5f746455ffc3ac395c8a04042c3e37e51b6ddcde"
+    }
+  },
+  {
+    "round": 4,
+    "label": "q04-restore8",
+    "completed": true,
+    "description": {
+      "title": "末段回升 8 步",
+      "short": "末段回升 8 步",
+      "memo": "前五步与同轮低权重版一致，后三步把 DMD2 V3 从 0.80 提到 1.00。时间点保持不变，检查后段纹理是否能恢复。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R04.txt",
+    "prompt_sha256": "483e39b97cd0ee6a325c6339bc5cef56a7e15111674b8c22b52ebdefac21caff",
+    "parameters": {
+      "seed": 289875225,
+      "label": "q04-restore8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1,
+        1,
+        1
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0,
+      "parent": "q04-steady8"
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 289875225,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1,
+        1,
+        1
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 89.212,
+      "prep": 11.170032249996439,
+      "predecode": 775.6782649059969,
+      "encoding": 197.14190244674683,
+      "reused": 5,
+      "inherited_seconds": 1296.3924717980044,
+      "parent": "q04-steady8",
+      "turbo_seconds": 10.635577232998912,
+      "wan_seconds": 47.98179912499472,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 256,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 834.2972491839973,
+      "wan_total_seconds": 2317.1944,
+      "per_step": [
+        {
+          "seconds": 286.1790351460004,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 29.717,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.2326179379961,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.67,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.8495804539998,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.027,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.50101280400122,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.629,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.6302254560069,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 7.2490000000000006,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 254.643208391004,
+          "scale": 1,
+          "modules": 144,
+          "wait": 7.399,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.28921431799972,
+          "scale": 1,
+          "modules": 144,
+          "wait": 2.144,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 256.3541412360064,
+          "scale": 1,
+          "modules": 144,
+          "wait": 7.175,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "aa0a61b719c5a4c5aa1fb157f43f45e63eb4a909c1374d6c55807117e35aa766"
+    }
+  },
+  {
+    "round": 5,
+    "label": "q05-fast8",
+    "completed": true,
+    "description": {
+      "title": "混合精度 8 步",
+      "short": "混合精度 8 步",
+      "memo": "沿用上轮较快的 DMD2 V3 权重 0.80。首末步用 BF16，中间六步按层检查 FP8 误差，超限处恢复 BF16。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R05.txt",
+    "prompt_sha256": "7367c45f07e8e01bf303a41a11441034c6b9ef2644349aec44286c86b12bacee",
+    "parameters": {
+      "seed": 408230172,
+      "label": "q05-fast8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 6,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 408230172,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 89.208,
+      "prep": 14.607232390000718,
+      "predecode": 1678.624532583999,
+      "encoding": 178.40038228034973,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.730913115003204,
+      "wan_seconds": 49.010329470002034,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 256,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 1738.3679188890019,
+      "wan_total_seconds": 1906.0352,
+      "per_step": [
+        {
+          "seconds": 274.9464334180011,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 16.725,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.88332610399812,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.371,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 183.4469606010025,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 7.821,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 188.44999241799815,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 12.29,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 190.62332939299813,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.326,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 187.5056227899986,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 8.706,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 186.71629036599916,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 8.467,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.1727902210041,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.28,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "22dc75713d7a60e6b314354005a55f3dc530346e071c909ad2f9f56cb15982c6"
+    }
+  },
+  {
+    "round": 5,
+    "label": "q05-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "新一轮随机种子，贴水跟拍抬升到膝上构图，再切到手指与脸的近景。INT4 主干，16 步原生，不加载加速 LoRA。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R05.txt",
+    "prompt_sha256": "7367c45f07e8e01bf303a41a11441034c6b9ef2644349aec44286c86b12bacee",
+    "parameters": {
+      "seed": 408230172,
+      "label": "q05-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 408230172,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.102,
+      "prep": 44.91482746700058,
+      "predecode": 4453.558834602998,
+      "encoding": 240.66375184059143,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.289813729003072,
+      "wan_seconds": 51.630919242001255,
+      "wan": true,
+      "real_elapsed": 4516.481632843002,
+      "wan_total_seconds": 4745.8535,
+      "per_step": [
+        {
+          "seconds": 291.8665575309933,
+          "scale": 0,
+          "modules": 0,
+          "wait": 32.791,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 265.34312200500426,
+          "scale": 0,
+          "modules": 0,
+          "wait": 2.089,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.8896725500017,
+          "scale": 0,
+          "modules": 0,
+          "wait": 14.727,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.87255355499656,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.77,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.5894169289968,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.504999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.23080580399983,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.24,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.8356467249978,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.911,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 276.64190858399525,
+          "scale": 0,
+          "modules": 0,
+          "wait": 15.065999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.3856867959985,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.317,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.90582013600215,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.229,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.84469105500466,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.47,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.3079940559983,
+          "scale": 0,
+          "modules": 0,
+          "wait": 9.367,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.6964479160015,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.974,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.3969705290001,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.384,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 316.23208285400324,
+          "scale": 0,
+          "modules": 0,
+          "wait": 56.814,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.5564867590001,
+          "scale": 0,
+          "modules": 0,
+          "wait": 14.289,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "4e646a3422648f27d4f0578b183f7ab4b6998e2ca6811ed3b229538cde7d08e2"
+    }
+  },
+  {
+    "round": 5,
+    "label": "q05-clear8",
+    "completed": true,
+    "description": {
+      "title": "两步精修 8 步",
+      "short": "两步精修 8 步",
+      "memo": "与本组混合精度版共用经过校验的前六步。最后两步都使用 BF16 注意力，只改变倒数第二步的注意力精度，检查脸颊和蝶翼的颗粒。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R05.txt",
+    "prompt_sha256": "7367c45f07e8e01bf303a41a11441034c6b9ef2644349aec44286c86b12bacee",
+    "parameters": {
+      "seed": 408230172,
+      "label": "q05-clear8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "parent": "q05-fast8"
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 408230172,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 89.208,
+      "prep": 12.19132122299925,
+      "predecode": 523.295647051993,
+      "encoding": 178.40038228034973,
+      "reused": 6,
+      "inherited_seconds": 1217.8556647239966,
+      "parent": "q05-fast8",
+      "turbo_seconds": 10.828252714003611,
+      "wan_seconds": 48.91128564000246,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 256,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 583.0363269859954,
+      "wan_total_seconds": 1968.463,
+      "per_step": [
+        {
+          "seconds": 274.9464334180011,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 16.725,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.88332610399812,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.371,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 183.4469606010025,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 7.821,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 188.44999241799815,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 12.29,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 190.62332939299813,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.326,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 187.5056227899986,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 8.706,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 255.26943500700145,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 6.405,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.48647956999775,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "24a160f3e3e85b25385e830fad7c6a165c4be559364860dc0071cc314ce3ecca"
+    }
+  },
+  {
+    "round": 5,
+    "label": "q05-first9",
+    "completed": false,
+    "description": {
+      "title": "原生起步 9 步",
+      "short": "原生起步 9 步",
+      "memo": "用两次原生半步代替第一个加速步，这两次将 LoRA 权重置零。随后使用 DMD2 V3 权重 0.80。中段五步采用逐层校验的混合精度，最后两步用 BF16 注意力。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R05.txt",
+    "prompt_sha256": "7367c45f07e8e01bf303a41a11441034c6b9ef2644349aec44286c86b12bacee",
+    "parameters": {
+      "seed": 408230172,
+      "label": "q05-first9",
+      "steps": 9,
+      "indices": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  {
+    "round": 5,
+    "label": "q05-retry9",
+    "completed": true,
+    "description": {
+      "title": "原生起步 9 步",
+      "short": "原生起步 9 步",
+      "memo": "起始两步用原生时间点，权重为零，然后用 DMD2 V3 权重 0.80。中间五步逐层抽查混合精度，末两步用 BF16。第一次试跑显存不足，从同一个噪声起点重跑，腾出额外 2 GiB 给临时计算。表内按成功单次计，失败另计。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R05.txt",
+    "prompt_sha256": "7367c45f07e8e01bf303a41a11441034c6b9ef2644349aec44286c86b12bacee",
+    "parameters": {
+      "seed": 408230172,
+      "label": "q05-retry9",
+      "steps": 9,
+      "indices": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 2,
+      "threshold": 0.075,
+      "mix_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 9,
+      "seed": 408230172,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0,
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.208,
+      "prep": 14.8359916959962,
+      "predecode": 2632.044009008998,
+      "encoding": 178.40038228034973,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.590169731003698,
+      "wan_seconds": 48.26198302899866,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 2690.8987375689976,
+      "wan_total_seconds": 2858.7064,
+      "per_step": [
+        {
+          "seconds": 256.04573931300547,
+          "scale": 0,
+          "modules": 144,
+          "wait": 7.368,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 258.80389493999974,
+          "scale": 0,
+          "modules": 144,
+          "wait": 7.623,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 198.25741038999695,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 17.238,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.7241275100023,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 13.278,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.3085952830006,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 90.612,
+          "gpu": 3,
+          "ram": 23,
+          "network": 17.5
+        },
+        {
+          "seconds": 334.48221126099816,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 157.433,
+          "gpu": 3,
+          "ram": 23,
+          "network": 0.0
+        },
+        {
+          "seconds": 340.8450157089974,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 161.15800000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 0.0
+        },
+        {
+          "seconds": 384.4190793230009,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 134.154,
+          "gpu": 3,
+          "ram": 23,
+          "network": 0.0
+        },
+        {
+          "seconds": 378.59516797200195,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 128.888,
+          "gpu": 3,
+          "ram": 23,
+          "network": 0.0
+        }
+      ],
+      "wan_sha256": "962f18dd0e43e42521914602e0ce4ff6669e2d87cf0de9df169f833e15476faa"
+    }
+  },
+  {
+    "round": 6,
+    "label": "q06-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "同一组双参考，INT4 主干，关闭加速 LoRA，原生 Euler 16 步。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R06.txt",
+    "prompt_sha256": "9b868a2f621a8007e9d3fd9005104e1a04b4d892e0c4e411a9b213a1f115811b",
+    "parameters": {
+      "seed": 755981285,
+      "label": "q06-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 755981285,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.113,
+      "prep": 45.868284447002225,
+      "predecode": 4411.183893564004,
+      "encoding": 245.8775200843811,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.050706680995063,
+      "wan_seconds": 50.897820351994596,
+      "wan": true,
+      "real_elapsed": 4473.134356146002,
+      "wan_total_seconds": 4707.9592,
+      "per_step": [
+        {
+          "seconds": 295.3476185690015,
+          "scale": 0,
+          "modules": 0,
+          "wait": 35.915,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 270.56450707700424,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.296,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.61750822099566,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.261,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.55385381299857,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.607,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.4910484580032,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.285,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.21763278599974,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.017,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 278.81434307600284,
+          "scale": 0,
+          "modules": 0,
+          "wait": 17.258,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.9488306879939,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.809,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.8837919419966,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.588000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 268.8251767390029,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.402,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.56808326600003,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.619,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.35115109600156,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.135000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.05851747999986,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.359,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.3594326540042,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.639000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.00488755799597,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.592,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.63168459500594,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.051,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "583921a047128fcbab3dcabb2cf4f9aaf2be03348a8c8c2c4c8bd1ece15de56a"
+    }
+  },
+  {
+    "round": 6,
+    "label": "q06-steady8",
+    "completed": true,
+    "description": {
+      "title": "低权重 8 步",
+      "short": "低权重 8 步",
+      "memo": "V3 全程 LoRA 权重 0.80，采用 cuDNN BF16 注意力。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R06.txt",
+    "prompt_sha256": "9b868a2f621a8007e9d3fd9005104e1a04b4d892e0c4e411a9b213a1f115811b",
+    "parameters": {
+      "seed": 755981285,
+      "label": "q06-steady8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 755981285,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 88.219,
+      "prep": 14.712530648997927,
+      "predecode": 2051.179896059999,
+      "encoding": 178.90578150749207,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.566762853995897,
+      "wan_seconds": 47.94250880799518,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 128,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 2109.690675081998,
+      "wan_total_seconds": 2278.0282,
+      "per_step": [
+        {
+          "seconds": 267.6291298760043,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 10.438,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.23014692200377,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.53425656900072,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 2.0620000000000003,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.68867198600492,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.009,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.93245424600173,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 2.313,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.91417191800429,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.944,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.93358296699444,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 2.519,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.3628429370001,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.314,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "bed5f169a482df20f402b9b0ff063f6b3f0d7e23337769a0c8019fd2e1700d23"
+    }
+  },
+  {
+    "round": 6,
+    "label": "q06-vfour8",
+    "completed": true,
+    "description": {
+      "title": "V4 对照 8 步",
+      "short": "V4 对照 8 步",
+      "memo": "LoRA 换为 DMD2 V4 g0120，覆盖 216 个投影。保持权重 0.80、采样时间点、BF16 注意力与 V3 相同。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R06.txt",
+    "prompt_sha256": "9b868a2f621a8007e9d3fd9005104e1a04b4d892e0c4e411a9b213a1f115811b",
+    "parameters": {
+      "seed": 755981285,
+      "label": "q06-vfour8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 4,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 755981285,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 4,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 88.388,
+      "prep": 7.432176290996722,
+      "predecode": 2044.1515590250056,
+      "encoding": 178.90578150749207,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.707314861996565,
+      "wan_seconds": 48.32779157599725,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 128,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 2103.1883415829943,
+      "wan_total_seconds": 2271.3851,
+      "per_step": [
+        {
+          "seconds": 253.62936823900236,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 2.935,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 253.85723160800262,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.47551522900176,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 2.555,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.33466738000425,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.44602045400097,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.3683968450059,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 1.794,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 256.004689425994,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 0.696,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 254.648174381,
+          "scale": 0.8,
+          "modules": 216,
+          "wait": 1.75,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "3ab76dfb2099397e0320f7e30c800461a8ab4cc425fe6293cf8e18fa9df24b41"
+    }
+  },
+  {
+    "round": 7,
+    "label": "q07-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "同一组双参考，INT4 主干，关闭加速 LoRA，原生 Euler 16 步。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R07.txt",
+    "prompt_sha256": "101e9868de71b389422936073c78d875df00f01561ac6d7852a6146dd867dd6b",
+    "parameters": {
+      "seed": 796715211,
+      "label": "q07-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 796715211,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.109,
+      "prep": 43.50566208800592,
+      "predecode": 4455.841924184002,
+      "encoding": 240.97888135910034,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.985593486999278,
+      "wan_seconds": 57.63061370399373,
+      "wan": true,
+      "real_elapsed": 4525.459951053999,
+      "wan_total_seconds": 4754.4514,
+      "per_step": [
+        {
+          "seconds": 291.48986749099276,
+          "scale": 0,
+          "modules": 0,
+          "wait": 32.299,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 268.5040671290044,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.245,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.7246327460016,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.262,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.85174568700313,
+          "scale": 0,
+          "modules": 0,
+          "wait": 9.328,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.68474426800094,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.57,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.8238075140107,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.789,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 276.4632329849992,
+          "scale": 0,
+          "modules": 0,
+          "wait": 14.854,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 277.96862276500906,
+          "scale": 0,
+          "modules": 0,
+          "wait": 16.246000000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 276.87010897899745,
+          "scale": 0,
+          "modules": 0,
+          "wait": 15.142,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 276.94475732299907,
+          "scale": 0,
+          "modules": 0,
+          "wait": 15.498000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 280.40221523800574,
+          "scale": 0,
+          "modules": 0,
+          "wait": 19.18,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.22363491398573,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.316000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.16531025699805,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.620999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.8167549739883,
+          "scale": 0,
+          "modules": 0,
+          "wait": 12.807,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 283.3928498160094,
+          "scale": 0,
+          "modules": 0,
+          "wait": 22.91,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 281.80131430301117,
+          "scale": 0,
+          "modules": 0,
+          "wait": 21.559,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "4bddd48e6e54e81a77a5315fd1c34d5e03cccd233ec7f5970e61bb0fc1cd26ed"
+    }
+  },
+  {
+    "round": 7,
+    "label": "q07-mix8",
+    "completed": true,
+    "description": {
+      "title": "混合精度 8 步",
+      "short": "混合精度 8 步",
+      "memo": "DMD2 V3 权重 0.80，第 2 至 7 步逐层检验混合精度，第一步和末步为 BF16。独立从噪声生成，与本轮另一组八步采用相同的初始噪声和采样时间点。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R07.txt",
+    "prompt_sha256": "101e9868de71b389422936073c78d875df00f01561ac6d7852a6146dd867dd6b",
+    "parameters": {
+      "seed": 796715211,
+      "label": "q07-mix8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 796715211,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 88.214,
+      "prep": 14.989521129988134,
+      "predecode": 1682.9433489459916,
+      "encoding": 188.56234788894653,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.809264095994877,
+      "wan_seconds": 48.74114132700197,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 128,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 1742.495237058989,
+      "wan_total_seconds": 1920.2468,
+      "per_step": [
+        {
+          "seconds": 264.25315406500886,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 5.215,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 194.8650334529957,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 11.887,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 197.086838275005,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 16.736,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 183.9516989160038,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 6.565,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 188.80112447599822,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 11.941,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 190.49360955199518,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 11.930000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 191.68777537198912,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 10.942,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 251.7423941899906,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.812,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "02a3edb6596c91c9deeec1e46bf87d80b75466bbc1e68f8dd3d00148f53651a8"
+    }
+  },
+  {
+    "round": 7,
+    "label": "q07-low8",
+    "completed": true,
+    "description": {
+      "title": "轻量 0.65 · 8 步",
+      "short": "轻量 0.65 · 8 步",
+      "memo": "DMD2 V3 权重 0.65，第 2 至 7 步逐层检验混合精度，第一步和末步为 BF16。独立从噪声生成，与本轮另一组八步采用相同的初始噪声和采样时间点。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R07.txt",
+    "prompt_sha256": "101e9868de71b389422936073c78d875df00f01561ac6d7852a6146dd867dd6b",
+    "parameters": {
+      "seed": 796715211,
+      "label": "q07-low8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.65,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 796715211,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 88.214,
+      "prep": 5.406725313005154,
+      "predecode": 1646.9448679310008,
+      "encoding": 188.56234788894653,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.684415512005216,
+      "wan_seconds": 48.41878603899386,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 128,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 1706.0499271620065,
+      "wan_total_seconds": 1883.926,
+      "per_step": [
+        {
+          "seconds": 253.125816632004,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 3.428,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 193.66693350899732,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 10.237,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 191.1184375199955,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 11.477,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 189.26346298700082,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 12.232000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 186.56928747201164,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 8.848,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 187.44868354999926,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 9.844,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 186.22557023000263,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 9.452,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.78033484399202,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 0.973,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "9e9e0c7d0e32e1c36e536b9e9230d7fd5da7347d4a9162acdb06cbbcc41a34a6"
+    }
+  },
+  {
+    "round": 7,
+    "label": "q07-wash9",
+    "completed": true,
+    "description": {
+      "title": "八步加一次低噪精修",
+      "short": "低噪精修 8+1 步",
+      "memo": "在本轮 0.65 权重 8 步结束后，使用该条的完整视听潜变量重新加入少量独立噪声，用未挂加速 LoRA 的主干校正一次。每个时间片的改动限制在一定幅度内，保留原片，用来检查细节和斑点能否兼顾。没有借用原生 16 步的画面。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R07.txt",
+    "prompt_sha256": "101e9868de71b389422936073c78d875df00f01561ac6d7852a6146dd867dd6b",
+    "parameters": {
+      "seed": 796715211,
+      "label": "q07-wash9",
+      "steps": 9,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        15.25,
+        16
+      ],
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.65,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "refine_kind": "joint-low-v1",
+      "refine_seed": 796870328,
+      "parent": "q07-low8",
+      "attention_backend": "cudnn",
+      "resident": true,
+      "save_at": 0
+    },
+    "measured": {
+      "steps": 9,
+      "seed": 796715211,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "cudnn",
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.25609755516052246,
+        0.0
+      ],
+      "peak_GiB": 88.15,
+      "prep": 3.8004594790108968,
+      "predecode": 255.05001356400317,
+      "encoding": 188.56234788894653,
+      "reused": 8,
+      "inherited_seconds": 1637.1985267440032,
+      "parent": "q07-low8",
+      "turbo_seconds": 10.662627372003044,
+      "wan_seconds": 48.686757649003994,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 128,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 314.40125842600537,
+      "wan_total_seconds": 2129.4976,
+      "per_step": [
+        {
+          "seconds": 253.125816632004,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 3.428,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 193.66693350899732,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 10.237,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 191.1184375199955,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 11.477,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 189.26346298700082,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 12.232000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 186.56928747201164,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 8.848,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 187.44868354999926,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 9.844,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 186.22557023000263,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 9.452,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.78033484399202,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 0.973,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 249.467434279999,
+          "scale": 0,
+          "modules": 0,
+          "wait": 3.909,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "85ffe5f2f56130b16bd33596c80d9374afd30a810822c92f96a3757f12680f3b"
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-head9",
+    "completed": true,
+    "description": {
+      "title": "双步原生起步 9 步",
+      "short": "双步原生起步 9 步",
+      "memo": "开场按 16 步原生的最前两步走，接下来七步用 DMD2 V3 权重 0.80。中间五步逐层核对混合精度，末两步均为 BF16。换过噪声起点，复核第五轮切镜表现。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-head9",
+      "steps": 9,
+      "indices": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "mix_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 9,
+      "seed": 1861429076,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0,
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.212,
+      "prep": 14.186367853006232,
+      "predecode": 2007.6802148140123,
+      "encoding": 179.15186643600464,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.43482058099471,
+      "wan_seconds": 47.50485171099717,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 2065.6209865359997,
+      "wan_total_seconds": 2234.3369,
+      "per_step": [
+        {
+          "seconds": 258.03801553399535,
+          "scale": 0,
+          "modules": 144,
+          "wait": 1.1880000000000002,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 250.4282768060075,
+          "scale": 0,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 201.63513103300647,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.217,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.5189181260066,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.802,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 190.03066847599985,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 11.972,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 193.7771168249892,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.324,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 192.21603866899386,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 14.599,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 256.4016350210004,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 3.577,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 252.49309693899704,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.244,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "9ec89e9652a1b6a4dad8c328ac69967f396d8335f20e1ef526b840f0c34e55b0"
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "同一组双参考，INT4 主干，关闭加速 LoRA，原生 Euler 16 步。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 1861429076,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.107,
+      "prep": 47.5767136009963,
+      "predecode": 4439.7300444769935,
+      "encoding": 270.2597703933716,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.15112756799499,
+      "wan_seconds": 51.169961567997234,
+      "wan": true,
+      "real_elapsed": 4502.052306493002,
+      "wan_total_seconds": 4761.1598,
+      "per_step": [
+        {
+          "seconds": 297.1816575349949,
+          "scale": 0,
+          "modules": 0,
+          "wait": 38.157000000000004,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 277.236670651997,
+          "scale": 0,
+          "modules": 0,
+          "wait": 15.988,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 273.2261623700033,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.968,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.64960654200695,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.856,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.10213292400294,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.97,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.5819408739917,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.399,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.62959184800275,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.626999999999999,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 274.1334899029898,
+          "scale": 0,
+          "modules": 0,
+          "wait": 12.064,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 279.42455686000176,
+          "scale": 0,
+          "modules": 0,
+          "wait": 17.499,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.5587612479867,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.763,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 274.81456877799064,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.267,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.14321258499695,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.295,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 275.488929019004,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.557,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.5818403339945,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.192,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.0983442870056,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.079,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.2259805229987,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.724,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "ee93721d50feff98b8374391a85fc1df8d57bdd2478614faefef3e4326f22674"
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-head8",
+    "completed": false,
+    "description": {
+      "title": "八步启动时内存保护中止",
+      "short": "八步启动保护",
+      "memo": "读取前可用系统内存约 17.09 GiB，未达到 17.1 GiB 的保护值。没有开始采样。随后将 576 MiB 的量化系数逐字节核对后改为文件映射，保留原有安全阈值和模型值重试。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-head8",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 7,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-head8b",
+    "completed": false,
+    "description": {
+      "title": "八步重试时显存不足",
+      "short": "八步重试",
+      "memo": "已完成第一步，第二步遇到显存不足，保留失败耗时。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-head8b",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 7,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-head8c",
+    "completed": false,
+    "description": {
+      "title": "延后切换仍显存不足",
+      "short": "延后切换仍显存不足",
+      "memo": "完成两步，进入第三步的混合精度阶段后显存不足。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-head8c",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 7,
+      "mix_steps": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-margin8",
+    "completed": true,
+    "description": {
+      "title": "八步原生起步",
+      "short": "八步原生起步",
+      "memo": "第一步原生，后七步 DMD2 V3 权重 0.80。第 2 到 6 步启用逐层核对的混合精度，末两步 BF16。为了给激活留出显存，切换精度后将一层专家按原始精度从本地盘读取。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-margin8",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 7,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 1861429076,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 87.212,
+      "prep": 14.986668469995493,
+      "predecode": 1974.0944311759959,
+      "encoding": 179.15186643600464,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.557868643998518,
+      "wan_seconds": 47.80546467199747,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 2032.4595928920025,
+      "wan_total_seconds": 2201.0518,
+      "per_step": [
+        {
+          "seconds": 260.4322856899962,
+          "scale": 0,
+          "modules": 144,
+          "wait": 5.106,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 232.64162836999458,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 8.992,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 224.86882941400108,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.765,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 226.92975843700697,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 10.25,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 226.03371959499782,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.792,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 224.70189811299497,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.396,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 281.09435799799394,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 277.1358671009948,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "71719ba535416c07cc42106c427ee76971b226ae0ea15713e4f47415de929066"
+    }
+  },
+  {
+    "round": 8,
+    "label": "q08-shift8",
+    "completed": true,
+    "description": {
+      "title": "八步末段调时",
+      "short": "八步末段调时",
+      "memo": "复用单步原生起步版前七次模型计算。末次求值的噪声水平从 0.500 调到约 0.442，LoRA 权重保持 0.80，检验能否减少面部色斑并保留细小纹理。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R08.txt",
+    "prompt_sha256": "c4c97adf7832ff0eb042c23f9e3c26e74ab17a7e8c8c4aebe52c52f97d74327a",
+    "parameters": {
+      "seed": 1861429076,
+      "label": "q08-shift8",
+      "steps": 8,
+      "indices": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14.375,
+        16
+      ],
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.8,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": true,
+      "full": true,
+      "gate": true,
+      "threshold": 0.075,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "parent": "q08-margin8"
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 1861429076,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": true,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.4417475759983063,
+        0.0
+      ],
+      "peak_GiB": 87.21,
+      "prep": 14.928656899006455,
+      "predecode": 274.34277219499927,
+      "encoding": 179.15186643600464,
+      "reused": 7,
+      "inherited_seconds": 1676.7024776169856,
+      "parent": "q08-margin8",
+      "turbo_seconds": 10.404175043993746,
+      "wan_seconds": 48.08095356200647,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 332.8296910909994,
+      "wan_total_seconds": 2178.2781,
+      "per_step": [
+        {
+          "seconds": 260.4322856899962,
+          "scale": 0,
+          "modules": 144,
+          "wait": 5.106,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 232.64162836999458,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 8.992,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 224.86882941400108,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.765,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 226.92975843700697,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 10.25,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 226.03371959499782,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.792,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 224.70189811299497,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 9.396,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 281.09435799799394,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 0.0,
+          "gpu": 2,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 257.7171770910063,
+          "scale": 0.8,
+          "modules": 144,
+          "wait": 1.352,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "6d5485a47d74e0c9e63e7a7093fdf202d62241eee4b72646d272ea38c8dd9078"
+    }
+  },
+  {
+    "round": 9,
+    "label": "q09-native16",
+    "completed": true,
+    "description": {
+      "title": "原生 16 步",
+      "short": "原生 16 步",
+      "memo": "同一组双参考，INT4 主干，关闭加速 LoRA，原生 Euler 16 步。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R09.txt",
+    "prompt_sha256": "09f57bfc01d213ffe554e9e4ef2aa6d3aaac587ee70943873ce269b985b27200",
+    "parameters": {
+      "seed": 190151320,
+      "label": "q09-native16",
+      "steps": 16,
+      "indices": [],
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 0,
+      "shift": 7,
+      "strength": 0,
+      "gpu": 3,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": false,
+      "resident": true
+    },
+    "measured": {
+      "steps": 16,
+      "seed": 190151320,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 0,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "flash",
+      "scales": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "schedule": [
+        1.0,
+        0.9905660152435303,
+        0.9800000190734863,
+        0.9680851101875305,
+        0.9545454382896423,
+        0.9390243887901306,
+        0.9210526347160339,
+        0.8999999761581421,
+        0.875,
+        0.8448275923728943,
+        0.807692289352417,
+        0.760869562625885,
+        0.699999988079071,
+        0.6176470518112183,
+        0.5,
+        0.3181818127632141,
+        0.0
+      ],
+      "peak_GiB": 87.095,
+      "prep": 43.392056687996956,
+      "predecode": 4409.999442909,
+      "encoding": 237.84199142456055,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 11.308914537992678,
+      "wan_seconds": 51.88661241700174,
+      "wan": true,
+      "real_elapsed": 4473.196662882998,
+      "wan_total_seconds": 4699.728,
+      "per_step": [
+        {
+          "seconds": 294.3073789529881,
+          "scale": 0,
+          "modules": 0,
+          "wait": 35.529,
+          "gpu": 3,
+          "ram": 23,
+          "network": 45.0
+        },
+        {
+          "seconds": 264.6725024250045,
+          "scale": 0,
+          "modules": 0,
+          "wait": 1.983,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.9404127829912,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.036,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.49014266600716,
+          "scale": 0,
+          "modules": 0,
+          "wait": 9.04,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 270.0037606459955,
+          "scale": 0,
+          "modules": 0,
+          "wait": 8.455,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.9578223069984,
+          "scale": 0,
+          "modules": 0,
+          "wait": 6.074,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 282.5465521610022,
+          "scale": 0,
+          "modules": 0,
+          "wait": 21.5,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 281.4430314649944,
+          "scale": 0,
+          "modules": 0,
+          "wait": 20.658,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.58107333799126,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.861,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 266.5403731109982,
+          "scale": 0,
+          "modules": 0,
+          "wait": 4.924,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 267.59621148700535,
+          "scale": 0,
+          "modules": 0,
+          "wait": 5.734,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.6256638550112,
+          "scale": 0,
+          "modules": 0,
+          "wait": 10.218,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 272.97422701498726,
+          "scale": 0,
+          "modules": 0,
+          "wait": 11.283000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 269.10625212399464,
+          "scale": 0,
+          "modules": 0,
+          "wait": 7.329,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 271.17003547700006,
+          "scale": 0,
+          "modules": 0,
+          "wait": 9.876000000000001,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        },
+        {
+          "seconds": 274.5681031020067,
+          "scale": 0,
+          "modules": 0,
+          "wait": 13.047,
+          "gpu": 3,
+          "ram": 23,
+          "network": 36.0
+        }
+      ],
+      "wan_sha256": "020444d682ab5be5a3632a7cdb8d6342519d38fd4c1de400680cca98c36c7e12"
+    }
+  },
+  {
+    "round": 9,
+    "label": "q09-three8",
+    "completed": true,
+    "description": {
+      "title": "V3 轻量 0.65 · 8 步",
+      "short": "V3 轻量 8 步",
+      "memo": "DMD2 V3，权重 0.65。八步使用相同的采样时间点，第 2 至 7 步逐层检验混合精度。首末步为 BF16。与同轮另一条 8 步对齐条件，单独比较加速权重版本。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R09.txt",
+    "prompt_sha256": "09f57bfc01d213ffe554e9e4ef2aa6d3aaac587ee70943873ce269b985b27200",
+    "parameters": {
+      "seed": 190151320,
+      "label": "q09-three8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "version": 3,
+      "shift": 7,
+      "strength": 0.65,
+      "gpu": 2,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 7,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 190151320,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 3,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 80.638,
+      "prep": 14.349295830994379,
+      "predecode": 1797.7787677500019,
+      "encoding": 180.42935395240784,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.535128795003402,
+      "wan_seconds": 48.415986888998304,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 1856.7316715839988,
+      "wan_total_seconds": 2026.6241,
+      "per_step": [
+        {
+          "seconds": 277.92187799200474,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 14.978,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 215.18837658999837,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 17.979,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 201.88508408000052,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 15.501000000000001,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 205.07898856500105,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 13.644,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 204.44194797999808,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 14.894,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 206.30312206498638,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 16.612,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 207.31170264699904,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 13.711,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 260.7632035160059,
+          "scale": 0.65,
+          "modules": 144,
+          "wait": 3.128,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        }
+      ],
+      "wan_sha256": "863ac7a0d4260468e4c165581c53b443c4486b586cfef7b35dbe1754dfdefb7a"
+    }
+  },
+  {
+    "round": 9,
+    "label": "q09-four8",
+    "completed": true,
+    "description": {
+      "title": "V4 轻量 0.65 · 8 步",
+      "short": "V4 轻量 8 步",
+      "memo": "DMD2 V4，权重 0.65。八步使用相同的采样时间点，第 2 至 7 步逐层检验混合精度。首末步为 BF16。与同轮另一条 8 步对齐条件，单独比较加速权重版本。"
+    },
+    "references": [
+      "references/court/elf.png",
+      "references/court/arcade.png"
+    ],
+    "prompt": "prompts/R09.txt",
+    "prompt_sha256": "09f57bfc01d213ffe554e9e4ef2aa6d3aaac587ee70943873ce269b985b27200",
+    "parameters": {
+      "seed": 190151320,
+      "label": "q09-four8",
+      "steps": 8,
+      "indices": [],
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "version": 4,
+      "shift": 7,
+      "strength": 0.65,
+      "gpu": 2,
+      "local": 0,
+      "bf16": true,
+      "taper": false,
+      "full": true,
+      "gate": true,
+      "attention_backend": "mixfp8",
+      "resident": true,
+      "save_at": 0,
+      "threshold": 0.075,
+      "mix_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "measured": {
+      "steps": 8,
+      "seed": 190151320,
+      "grid": [
+        63,
+        45,
+        80
+      ],
+      "fps": 25,
+      "frames": 250,
+      "model": 4,
+      "shift": 7.0,
+      "bf16": true,
+      "taper": false,
+      "attention_backend": "mixfp8",
+      "eligible_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "guard_tol": 0.075,
+      "scales": [
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65,
+        0.65
+      ],
+      "schedule": [
+        1.0,
+        0.9800000190734863,
+        0.9545454382896423,
+        0.9210526347160339,
+        0.875,
+        0.807692289352417,
+        0.699999988079071,
+        0.5,
+        0.0
+      ],
+      "peak_GiB": 80.808,
+      "prep": 7.643361788010225,
+      "predecode": 1786.4562209889991,
+      "encoding": 180.42935395240784,
+      "reused": 0,
+      "inherited_seconds": 0.0,
+      "turbo_seconds": 10.572590575000504,
+      "wan_seconds": 48.015966132996255,
+      "wan": true,
+      "bank": {
+        "chunk_MiB": 0,
+        "network_workers": 9,
+        "disk_workers": 4,
+        "slots": 2
+      },
+      "real_elapsed": 1845.0459097870043,
+      "wan_total_seconds": 2014.9015,
+      "per_step": [
+        {
+          "seconds": 267.095923683999,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 12.256,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 212.181990416997,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 15.681,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 203.3672773790022,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 14.804,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 208.50077961699571,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 15.208,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 207.68699175299844,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 18.181,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 207.6250433039968,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 9.181,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 205.79722973899334,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 11.184000000000001,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        },
+        {
+          "seconds": 261.0384777129948,
+          "scale": 0.65,
+          "modules": 216,
+          "wait": 3.532,
+          "gpu": 2,
+          "ram": 23,
+          "network": 40.5
+        }
+      ],
+      "wan_sha256": "f37f89e67c9a70653086cc9d2156e04736f772725b423efc2cb4d01ac6b24fe6"
+    }
+  }
+]

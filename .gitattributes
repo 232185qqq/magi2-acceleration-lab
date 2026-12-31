@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.safetensors binary
+*.png binary
+*.mp4 binary
+prompts/R*.txt -text
+licenses/* -text
+NOTICE -text

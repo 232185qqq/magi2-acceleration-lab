@@ -1,0 +1,42 @@
+{
+  "references/court/elf.png": {
+    "name": "精灵三视图",
+    "sha256": "4dbe427eb6047e18ac0a18864a0bba8f6a20ab178c9013dd79c16a8f88931cf4"
+  },
+  "references/court/arcade.png": {
+    "name": "拱廊水庭",
+    "sha256": "8891bc8065a5af5d02c6926fce9f24fc21e04142e602a5eadceeffdb14a32b97"
+  },
+  "references/court/wide.png": {
+    "name": "水庭远景",
+    "sha256": "496c29793e825a3c93be10373c10c1be2a618d258e027db9c53e4cc2b9324fff"
+  },
+  "references/court/portrait.png": {
+    "name": "回眸近景",
+    "sha256": "7125e36db4b0fd07f97228cac51f62bf971bde638d19faa908c3456a1cef37ba"
+  },
+  "references/lake/cast.png": {
+    "name": "三人三视图",
+    "sha256": "0bec22a1c17b4f861357f40c4deb5334d4d5bef0888a8ca225b098e758ef80c5"
+  },
+  "references/lake/lake.png": {
+    "name": "晨湖",
+    "sha256": "979b60b692d340cf0c5db00f0244c6dd7c0738120940e84c38eabe3765a2355e"
+  },
+  "references/lantern/2d-cast.png": {
+    "name": "2d-三视图",
+    "sha256": "f4f7491cc77d3da11eaa692873106d1e50d6895d30931053c1a1edf5d81cb273"
+  },
+  "references/lantern/2d-scene.png": {
+    "name": "2d-场景",
+    "sha256": "9554d03aacbf6ff68bd0ef80ca5a814e9e5b263257eb8af44e8db941fa2eca6c"
+  },
+  "references/lantern/3d-cast.png": {
+    "name": "3d-三视图",
+    "sha256": "770a50627f27d40a4bf9b84385bcbbaff5a94aeab7df8b26d0f7abecd74be41b"
+  },
+  "references/lantern/3d-scene.png": {
+    "name": "3d-场景",
+    "sha256": "6e6d5dbebb7e16a48e8fb0f391c621355938daf398005f89daa3bbc49add96ec"
+  }
+}

@@ -1,0 +1,148 @@
+"""V2 rolling loader. Explicit small read-only CUDA cache; no change to inference.
+
+There are still two existing, single-owner CPU workspaces and the same global
+limits for HTTP and local storage. A slow network slice of an earlier block
+no longer prevents local reads on the next slot from starting. Cache contents
+are copied back to the CPU slot and checked before every execution.
+"""
+import time
+import threading
+import concurrent.futures as cf
+import torch
+from qwide_io import Wide
+from qread_limit import ReadBudget
+from mixed_io import source, checksum
+from ring_io import bounds, disk_read
+from qbank_data import fetch, split, transfer, signature
+
+
+class Bank(Wide):
+    def __init__(self,w,steps):
+        super().__init__(w,steps)
+        self.io=cf.ThreadPoolExecutor(2)
+        self.net=cf.ThreadPoolExecutor(9)
+        self.check=cf.ThreadPoolExecutor(10)
+        self.first=cf.ThreadPoolExecutor(1)
+        self.stop_net=threading.Event()
+        if not self.online:
+            self.stop_net.set()
+        self.budget=ReadBudget()
+        self.bank=None
+        self.saved=set()
+        self.stream=None
+        self.lock=threading.Lock()
+        self.slab=0
+        self.closed=False
+
+    def prepare(self,gpu):
+        assert self.w.A==5 and gpu==3 and self.extra_local==0
+        # Release unused host allocator arenas left by the preceding FP32
+        # decoder, without altering the safety reserve or evicting live tensors.
+        if self.w.avail()<17.9:
+            import ctypes, gc
+            gc.collect()
+            trim=getattr(ctypes.CDLL(None),'malloc_trim',None)
+            if trim is not None:
+                trim.argtypes=(ctypes.c_size_t,)
+                trim.restype=ctypes.c_int
+                trim(0)
+            self.w.report('bank available GiB',self.w.avail())
+        super().prepare(gpu)
+        total=torch.cuda.get_device_properties(0).total_memory/2**30
+        peak=max(88.5,torch.cuda.max_memory_allocated()/2**30)
+        # Leave at least four GiB on top of the measured working set.
+        if total-peak>=6.1 and torch.cuda.mem_get_info()[0]>(8<<30):
+            size=128<<20
+            assert len(self.ids)==10
+            try:
+                self.bank=torch.empty((8,size),dtype=torch.uint8,device='cuda')
+                self.stream=torch.cuda.Stream()
+                self.stream.wait_stream(torch.cuda.current_stream())
+                self.slab=size
+            except torch.cuda.OutOfMemoryError:
+                self.bank=None
+                self.stream=None
+                torch.cuda.empty_cache()
+        self.w.report('bankMiB',self.slab>>20,'per streamed layer')
+
+    def schedule(self,j,k):
+        if k>=len(self.ids):
+            j,k=j+1,k-len(self.ids)
+        if j>=self.steps:return
+        assert (j,k) not in self.pending and len(self.ids)==10
+        slot=self.slots[k%2]
+        i=self.ids[k]
+        if k<2:
+            # Early contiguous disk reads already fit in the resident prefix.
+            self.pending[j,k]=self.w.pool.submit(self.readslot,i,slot,True)
+        else:
+            self.pending[j,k]=self.io.submit(self.move,i,slot,k-2)
+
+    def copy(self,index,view,fill):
+        with self.lock,torch.cuda.stream(self.stream):
+            src=torch.frombuffer(view,dtype=torch.uint8)
+            dst=self.bank[index]
+            assert src.shape==dst.shape
+            if fill:
+                dst.copy_(src,non_blocking=True)
+            else:
+                src.copy_(dst,non_blocking=True)
+            self.stream.synchronize()
+
+    def move(self,i,slot,index):
+        if self.stop_net.is_set() or self.budget.disabled():
+            return self.readslot(i,slot,True)
+        start=time.monotonic()
+        path=self.w.paths[i]
+        hdr,parts=bounds(path,i,slot)
+        url,n,sha=source(i)
+        assert path.stat().st_size==n and parts[-1][0]+len(parts[-1][1])==n
+        hit=i in self.saved
+        net,local,cache=split(parts,self.slab if hit else 0)
+        s=dict(online=True,recovered=False,cache_MiB=len(cache)>>20)
+        def read():
+            if hit:self.copy(index,cache,False)
+            disk_read(path,local,self.pool)
+            s['disk_s']=time.monotonic()-start
+        missed=transfer(self.net,net,read,lambda it:self.budget.read(url,n,it,i))
+        s['download']=sum(len(v) for _,v in net)-sum(len(v) for _,v in missed)
+        if missed:
+            # Missing ranges are filled locally exactly once. Only timeouts
+            # or truncated reads allow later layers to return to hybrid mode.
+            s['miss_count']=len(missed)
+            s['recovered']=True
+            disk_read(path,missed,self.pool)
+        s['read_s']=time.monotonic()-start
+        if i in self.verified:
+            ok=signature(self.check,hdr,parts)==self.verified[i]
+        else:
+            # Commit a block to the cache only after validation of its
+            # complete byte sequence against the original pinned revision.
+            full=self.first.submit(checksum,hdr,parts)
+            sig=signature(self.check,hdr,parts)
+            ok=full.result()==sha
+            if ok:
+                self.verified[i]=sig
+        if not ok:
+            self.stop_net.set()
+            s['recovered']=True
+            disk_read(path,parts,self.pool)
+            if checksum(hdr,parts)!=sha:
+                raise IOError('model file integrity error')
+        elif self.slab and not hit:
+            mem=split(parts,self.slab)[2]
+            self.copy(index,mem,True)
+            self.saved.add(i)
+        s.update(total_s=time.monotonic()-start,hash_ok=True)
+        return s
+
+    def close(self):
+        if self.closed:return
+        self.closed=True
+        try:
+            super().close()
+        finally:
+            for pool in (self.io,self.net,self.first,self.check):
+                pool.shutdown(wait=True,cancel_futures=True)
+            self.bank=None
+            self.stream=None

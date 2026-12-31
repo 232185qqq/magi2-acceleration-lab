@@ -1,0 +1,257 @@
+{
+  "sha": "f40a2bb8c427bf91c435bab9a0bdda5f8ce08f21",
+  "siblings": [
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-02.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "52802de62c78a286980bcf3f5f0825c030bae8b16072d0f47f3f2eb479983df6"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-03.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "a1d9e8710a7040939f73a73778f82385cee3cf89b340038c4e6304ea44d8a7bd"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-04.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "445f43f0806e306e6b4496df41aa25614e6ade247367e8e07569d302b36e389e"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-05.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "5654bbb558e04251ab88aa192ad0adda91197e73dd80eadb34c34f38ecae014f"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-06.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "bcffb86614abcd36a3cb11051a1f7726743d50acef11bac9b53990232345b70f"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-07.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "edc115f28e189cad8400a3b0e5b4a8cb059fe6c4f1faee257aeb3bd5faaeb5f1"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-08.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "1a128c63016d980408015236dada069d2058b96785d69182b23b09348e3e1350"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-09.safetensors",
+      "size": 7046431472,
+      "lfs": {
+        "sha256": "dd4040040f5ea14e30a0ea9295199d6a1844c22cd230c203f59e47d9e55e1a28"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-10.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "7aadb8a83af4331706406988bd0e1fa10b5af2dd6ed7772c9562f43826c33a75"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-11.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "b36face1fbc510e262ec54dfafb29a4b77ea04fcde980f8f1153015745916552"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-12.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "3ceca66cfd562ec16e73e1ce4de142586b7d5f84758aea917bb00ce182576ef9"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-13.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "a7889f11e44a894f53d48e970f63a5d1a1b1dd55773088b0abff5277caca3e8a"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-14.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "f839653e550e004843784a709e939433d60d0a3a26224104116347e491dbd160"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-15.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "4507e1f4840d7b024ff8bc47364dcae769927e56738c319f6785e707144bac82"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-16.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "5b5b755113a1adb34f65c52dd42e09dbb337bcbcffc8d62d05b355fb75e8c01f"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-17.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "cfd69a85f1c855c35f254bc8c8450d5e383693f2231a9528c2c8d4811423c94b"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-18.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "58a0131f4b2f0b6eb63c324f9c39846e07d0b6dbcb788fcc2cbeef50dc7fff6b"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-19.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "91488fb0bdddee51b5900f8dc656eebe1d13a2bf4f8fec55f9549af80cd9b580"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-20.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "0762217dfbe26849fa0916d76d9cdc1a4a446e856705471d3fcc155e2a76728e"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-21.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "379da6cc919689d6891a5764c05a1df4ce1617338584dec2ad7e93bacbcff5d8"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-22.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "e95e4f45459da3bd111fe7f60a7c5e6283144636a366deb04380970d0aae159c"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-23.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "3622ecaa21fd66cd3796b317304b799af3fd490ede23589968eb81948149da09"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-24.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "c04156b231e66ccedd30a8fe39ece3bd62b78f66540c40905b6d0ad64574c617"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-25.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "427e787d1327ec31af76fbe3e3b2189c7a42a97bdb51923646305f3255aaa69c"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-26.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "67dd20303e4d507907ae04cbb8fdaca1793f5cdbc3627e7612cb6b71807fe19a"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-27.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "a6d2e2f5f7f9b4c9fe0b28459fb437a16560836de7e9040b80dda38e4557d90c"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-28.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "058b4cdda6709cc571dc907afc64e19a4d17cf4a77c0b14c32745fd8bd420a7c"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-29.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "c2f7ecbbd3e02c8607ba7ca718b91c146daa2b064556c33bb91be62bebb015ae"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-30.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "db2a5f56a2442b9119a61482ad3576f8e4301b2de6a4698217280c643c9b8213"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-31.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "3cbb562f6e5768af1c8c97b39e2a1b66dc6b09114752ee9822368555af9d7eba"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-32.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "4192db07f6c6b6d4ab481d70bad5964eec2a351eba792624f5f142be32698b65"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-33.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "dc67c6c2bf9162c6fd707ecc41894f5f4ca89c0a476327f1ec8f359d91567f21"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-34.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "17c5e462e020c0063e07e67006d518dc8fb9a2ac9c2b6d8d843c7a708ad07d06"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-35.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "62651a59e6d68ba2c44e6cdc0b2194333f4050b47cddfb0dbe75982d65223b7e"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-36.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "82d4bedcc2813f9731e0bbddb1e0d550b39edbee54aa9a84cbabdd473e367b11"
+      }
+    },
+    {
+      "rfilename": "v1/MAGI-2-int4/base/experts-37.safetensors",
+      "size": 7046431480,
+      "lfs": {
+        "sha256": "87b5b250309a464a0d9d9667fa8563a7f7cb5ea944dff5b65dde55c9ec4e69a7"
+      }
+    }
+  ]
+}
