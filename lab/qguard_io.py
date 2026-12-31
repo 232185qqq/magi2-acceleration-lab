@@ -29,6 +29,7 @@ class Bank(Wide):
         self.budget=ReadBudget()
         self.bank=None
         self.saved=set()
+        self.retained={}
         self.stream=None
         self.lock=threading.Lock()
         self.slab=0
@@ -89,14 +90,22 @@ class Bank(Wide):
             replacement=torch.empty((8,size<<20),dtype=torch.uint8,device='cuda')
         except cuda.OutOfMemoryError:
             return 'kept_after_allocation_failure'
-        # Neither of the two pending reads touches the bank. Never interpret a
-        # partially filled larger slot as a hit. Retain all checksum records.
+        # The two pending reads are local-only. All users of the old bank
+        # have returned and copy() synchronizes before returning. Preserve the
+        # verified prefix but expose only its old length until the next hash.
         with self.lock:
             self.stream.wait_stream(cuda.current_stream())
+            retained={i:self.slab for i in self.saved}
+            with torch.cuda.stream(self.stream):
+                for i in sorted(retained):
+                    index=self.ids.index(i)-2
+                    assert 0<=index<8
+                    replacement[index,:self.slab].copy_(self.bank[index])
+                self.stream.synchronize()
             self.bank=replacement
+            self.retained=retained
             self.slab=size<<20
-            self.saved.clear()
-        self.w.report('bankMiB',size,'from step 3, refill once')
+        self.w.report('bankMiB',size,'from step 3, retain verified prefix')
         return 'expanded'
 
     def schedule(self,j,k):
@@ -115,7 +124,7 @@ class Bank(Wide):
     def copy(self,index,view,fill):
         with self.lock,torch.cuda.stream(self.stream):
             src=torch.frombuffer(view,dtype=torch.uint8)
-            dst=self.bank[index]
+            dst=self.bank[index,:len(view)]
             assert src.shape==dst.shape
             if fill:
                 dst.copy_(src,non_blocking=True)
@@ -132,7 +141,9 @@ class Bank(Wide):
         url,n,sha=source(i)
         assert path.stat().st_size==n and parts[-1][0]+len(parts[-1][1])==n
         hit=i in self.saved
-        net,local,cache=split(parts,self.slab if hit else 0)
+        used=self.retained.get(i,self.slab) if hit else 0
+        assert 0<=used<=self.slab
+        net,local,cache=split(parts,used)
         s=dict(online=True,recovered=False,cache_MiB=len(cache)>>20)
         def read():
             if hit:self.copy(index,cache,False)
@@ -163,10 +174,11 @@ class Bank(Wide):
             disk_read(path,parts,self.pool)
             if checksum(hdr,parts)!=sha:
                 raise IOError('model file integrity error')
-        elif self.slab and not hit:
+        elif self.slab and used<self.slab:
             mem=split(parts,self.slab)[2]
             self.copy(index,mem,True)
             self.saved.add(i)
+            self.retained.pop(i,None)
         s.update(total_s=time.monotonic()-start,hash_ok=True)
         return s
 

@@ -64,7 +64,7 @@ def run():
     klass=ns['Bank']
     class Test(klass):
         def __init__(self):
-            self.verified={};self.saved=set();self.cache={}
+            self.verified={};self.saved=set();self.cache={};self.retained={}
             self.stop_net=ns['threading'].Event()
             self.slab=2
             self.budget=types.SimpleNamespace(disabled=lambda:False,read=lambda u,n,it,i:deliver(u,n,it))
@@ -87,7 +87,14 @@ def run():
         s=w.move(2,a,0)
         assert s['miss_count']==1 and s['recovered'] and s['hash_ok'] and not w.stop_net.is_set()
         assert bytes(a[5:])==base[5:]
-        w.cache[0]=b'XX'
+        # On growth we still consume two verified bytes, then extend to four.
+        w.budget.read=lambda u,n,it,i:deliver(u,n,it)
+        w.retained={i:2 for i in w.saved}
+        w.slab=4
+        assert w.move(2,a,0)['hash_ok'] and bytes(a[5:])==base[5:]
+        assert len(w.cache[0])==4 and 2 not in w.retained and w.retained[3]==2
+        assert w.move(2,a,0)['hash_ok'] and bytes(a[5:])==base[5:]
+        w.cache[0]=b'XXXX'
         s=w.move(2,a,0)
         assert s['recovered'] and w.stop_net.is_set() and bytes(a[5:])==base[5:]
     print('bank reader OK: byte coverage, missed range, hash, 2 slots, bad cache recovery')
@@ -102,12 +109,24 @@ def run():
     test.requested_slab=512
     test.closed=False
     test.slab=128<<20
-    test.bank=object()
+    class FakeBank:
+        def __init__(self,shape):
+            self.shape=shape
+            self.rows={}
+        def __getitem__(self,item):
+            if isinstance(item,int):return self.rows[item]
+            index,region=item
+            assert region.stop==128<<20
+            return types.SimpleNamespace(copy_=lambda src:self.rows.update({index:src}))
+    test.bank=FakeBank((8,128<<20))
+    test.bank.rows={0:'a',2:'b'}
     old=test.bank
-    test.stream=types.SimpleNamespace(wait_stream=lambda _:None)
+    import contextlib
+    test.stream=types.SimpleNamespace(synchronize=lambda:None,wait_stream=lambda x:None)
+    fake.stream=lambda _:contextlib.nullcontext()
     test.lock=ns['threading'].Lock()
-    test.saved={26,28}
-    test.verified={26:'verified'}
+    test.saved={2,4}
+    test.verified={2:'verified'}
     test.pending={(2,0):object(), (2,1):object(), (2,2):object()}
     assert test.reconsider()=='prefetch_in_progress'
     del test.pending[2,2]
@@ -117,12 +136,13 @@ def run():
         raise MemoryError()
     ns['torch'].empty=fail
     assert test.reconsider()=='kept_after_allocation_failure'
-    assert test.bank is old and test.saved=={26,28}
-    ns['torch'].empty=lambda shape,**kw:shape
+    assert test.bank is old and test.saved=={2,4}
+    ns['torch'].empty=lambda shape,**kw:FakeBank(shape)
     assert test.reconsider()=='expanded'
-    assert test.slab==512<<20 and test.bank==(8,512<<20)
-    assert not test.saved and test.verified=={26:'verified'}
+    assert test.slab==512<<20 and test.bank.shape==(8,512<<20)
+    assert test.bank.rows==old.rows and test.verified=={2:'verified'}
+    assert test.saved=={2,4} and test.retained=={2:128<<20,4:128<<20}
     assert test.reconsider()=='unchanged'
-    print('Cache growth at step boundary: concurrent-read, OOM, refill and digest checks passed')
+    print('Cache growth at step boundary: concurrent-read, OOM, partial growth and digest checks passed')
 
 if __name__=='__main__':run()

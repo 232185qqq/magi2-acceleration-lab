@@ -10,7 +10,7 @@ from startup_layout import layout
 
 def balance(w,engine,normal=False):
     assert w.A in (4,5) and w.avail()>16.75 and w.pipe.src is None
-    want_host,want_stream=layout(w.disk,w.gpu,normal)
+    want_host,want_stream=layout(w.disk,w.gpu,normal,paired=getattr(w,"paired",False))
     assert set(w.host)==set(w.sources).intersection(w.disk)
     assert set(w.gpu).union(w.host,w.stream)==set(w.disk)
     assert len(w.gpu)==3 and len(w.host)==5 and len(w.stream)==10 and len(w.sources)==23

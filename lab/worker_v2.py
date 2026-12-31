@@ -85,7 +85,9 @@ disk=list(range(2,20) if A==4 else range(20,38))
 from startup_layout import initial, checked_host
 direct=os.environ.get('MAGI_LAB_DIRECT')=='1'
 if direct and A!=5:raise ValueError('Unexpected worker layout')
-gpu,host,stream=initial(disk,direct)
+paired=os.environ.get('MAGI_LAB_PAIRED')=='1'
+gpu,host,stream=initial(disk,direct,paired=paired)
+state['paired_io']=paired
 state['direct_layout']=direct
 state['startup_experts']=gpu+host
 if direct:

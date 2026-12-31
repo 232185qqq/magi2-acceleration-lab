@@ -1,5 +1,10 @@
 # Releases · 版本记录
 
+## Unreleased · Paired prefetch
+
+- Add an opt-in two-slot prefetch schedule, retain checked bytes across cache growth, and include offline replay and output parity tools. The historical timing traces are estimates only for the new layout.
+- 新增可选的双缓冲排程、扩容缓存复用和音画校验工具。新布局仅做离线验证。
+
 ## Unreleased · Audio and cold start
 
 - Add a separate eight-step scene runner, EAR stereo decoding, lossless video remux checks and CUDA attention timing.

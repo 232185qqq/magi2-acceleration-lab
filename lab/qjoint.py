@@ -90,6 +90,8 @@ def run(w,data):
                  history=[dict(step=1,chunk_MiB=engine.slab>>20)])
   h['read_events']=engine.budget.events
   h['stream']=list(w.stream)
+  h['paired_io']=bool(getattr(w,'paired',False))
+  h['placement']=dict(gpu=list(w.gpu),host=list(w.host),stream=list(w.stream))
   clean()
   with (dmd.adapters(w,version,scale) if version else contextlib.nullcontext({})) as hits:
    h['schedule']=c.sch.video.tolist()

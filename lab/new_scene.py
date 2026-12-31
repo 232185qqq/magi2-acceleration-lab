@@ -28,7 +28,10 @@ def main():
     p.add_argument('--execute', action='store_true')
     p.add_argument('--direct-layout', action='store_true', help='Skip intermediate expert placement')
     p.add_argument('--child',help=argparse.SUPPRESS)
+    p.add_argument('--paired-io', action='store_true', help='Pair streamed experts in hybrid V3 mode')
     args=p.parse_args()
+    if args.paired_io and not (args.direct_layout and args.hybrid):
+        p.error('--paired-io requires --direct-layout and --hybrid')
     seed=args.seed if args.seed is not None else 1+secrets.randbelow(2**31-2)
     if not 0<seed<2147483647 or not 1<=args.minutes<1440:
         p.error('Invalid seed or time budget')
@@ -47,7 +50,7 @@ def main():
         raise ValueError('Unexpected base configuration')
     if not args.execute:
         print(json.dumps(dict(seed=seed,steps=8,version=3,strength=.65,frames=args.frames,
-            fps=25,refs=2,cache_mib=args.cache_mib,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,mode='plan')))
+            fps=25,refs=2,cache_mib=args.cache_mib,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,paired_io=args.paired_io,mode='plan')))
         return
     if not __debug__ or not Path('MAGI-2-INT4.json').is_file():
         raise RuntimeError('Run in lab/ with assertions enabled')
@@ -67,6 +70,8 @@ def main():
         # (including the precision guard). Do not synchronize inside the model.
         if args.direct_layout:
             sys.argv.append('--direct-layout')
+        if args.paired_io:
+            sys.argv.append('--paired-io')
         import torch
         import qmix_attn
         calls=[]
@@ -108,6 +113,8 @@ def main():
         cmd.append('--hybrid')
     if args.direct_layout:
         cmd.append('--direct-layout')
+    if args.paired_io:
+        cmd.append('--paired-io')
     cmd.extend(['--cache-mib',str(args.cache_mib),'--frames',str(args.frames)])
     subprocess.run(cmd,check=True)
     video=time.monotonic()-start

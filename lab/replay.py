@@ -71,12 +71,15 @@ def main():
     p.add_argument('--minutes', type=int, default=120, choices=range(1, 1440), metavar='N')
     p.add_argument('--direct-layout', action='store_true',
                    help='load the final 3 GPU and 5 CPU experts directly (V3 8-step only)')
+    p.add_argument('--paired-io', action='store_true', help='Pair streamed experts in hybrid V3 mode')
     args = p.parse_args()
+    if args.paired_io and not (args.direct_layout and args.hybrid):
+        p.error('--paired-io requires --direct-layout and --hybrid')
     if args.direct_layout and args.case not in ('q07-low8', 'q07-mix8'):
         p.error('--direct-layout requires q07-low8 or q07-mix8')
     layout, prompt, refs, jobs = plan(args.case)
     print(json.dumps(dict(profile=layout, prompt=prompt.name, references=[x.name for x in refs],
-                          jobs=jobs, hybrid=args.hybrid, direct_layout=args.direct_layout), ensure_ascii=False, indent=2))
+                          jobs=jobs, hybrid=args.hybrid, direct_layout=args.direct_layout, paired_io=args.paired_io), ensure_ascii=False, indent=2))
     if not args.execute:
         print('Plan only. No GPU or network calls.')
         return
@@ -89,6 +92,7 @@ def main():
     if rd.is_symlink() or rd.stat().st_uid != os.getuid() or rd.stat().st_mode & 0o022:
         raise RuntimeError('Use a private working directory')
     os.environ.update(MAGI_LAB_RUN='enabled', MAGI_LAB_LAYOUT=str(layout),
+                      MAGI_LAB_PAIRED='1' if args.paired_io else '0',
                       MAGI_LAB_DIRECT='1' if args.direct_layout else '0',
                       HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
     import worker_v2 as w
