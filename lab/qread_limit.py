@@ -15,10 +15,38 @@ class ReadBudget:
         self.until=0.
         self.failed=0
         self.events=[]
+        self.pooled=False
+        self.local=threading.local()
+        self.sessions=[]
+        self.closed=False
+
+    def _reader(self,requests):
+        if not self.pooled:
+            return requests.get
+        # A worker owns its HTTP pool. No URL, cookie or credentials are
+        # carried by our code from one independent range to the next.
+        session=getattr(self.local,'session',None)
+        if session is None:
+            with self.lock:
+                if self.closed:
+                    raise RuntimeError('closed reader')
+                session=requests.Session()
+                self.sessions.append(session)
+                self.local.session=session
+        session.cookies.clear()
+        return session.get
+
+    def close(self):
+        # Called only after all network workers have joined.
+        with self.lock:
+            self.closed=True
+            sessions,self.sessions=self.sessions,[]
+        for session in sessions:
+            session.close()
 
     def disabled(self):
         with self.lock:
-            return self.clock() < self.until
+            return self.closed or self.clock() < self.until
 
     def fault(self,layer,reason):
         with self.lock:
@@ -38,7 +66,7 @@ class ReadBudget:
         end=off+len(data)-1
         begin=self.clock()
         try:
-            with requests.get(url,headers={'Range':f'bytes={off}-{end}',
+            with self._reader(requests)(url,headers={'Range':f'bytes={off}-{end}',
                                            'Accept-Encoding':'identity'},
                               stream=True,timeout=(6,12)) as response:
                 if response.status_code!=206:

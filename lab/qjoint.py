@@ -83,10 +83,11 @@ def run(w,data):
   clean()
   engine.valid_tokens=c.inputs['valid']
   engine.requested_slab=data.get('cache_mib',128)
+  engine.elastic=bool(data.get('elastic_cache',False))
   engine.prepare(gpu)
   h['ram_changes']=engine.history
   h['bank']=dict(chunk_MiB=engine.slab>>20,network_workers=9,disk_workers=4,slots=2,
-                 requested_MiB=engine.requested_slab,valid_tokens=engine.valid_tokens,
+                 elastic=engine.elastic,requested_MiB=engine.requested_slab,valid_tokens=engine.valid_tokens,
                  history=[dict(step=1,chunk_MiB=engine.slab>>20)])
   h['read_events']=engine.budget.events
   h['stream']=list(w.stream)
@@ -157,6 +158,8 @@ def run(w,data):
       mark()
       return dict(passed=False,projected=h['estimated'],completed=2)
      decision=engine.reconsider()
+     if engine.elastic:
+      h['bank']['growth_check']=engine.growth_check
      h['bank']['chunk_MiB']=engine.slab>>20
      h['bank']['history'].append(dict(step=3,chunk_MiB=engine.slab>>20,decision=decision))
     mark()

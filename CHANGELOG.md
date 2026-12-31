@@ -1,5 +1,10 @@
 # Releases · 版本记录
 
+## Unreleased · Elastic cache
+
+- Add opt-in segmented cache growth and overlap local reads with GPU cache retrieval in hybrid mode. Keep the previous sampler as default. See [offline tests and monitoring](lab/elastic_cache.md).
+- 新增分段扩容、缓存和磁盘并行回读、逐层命中核验。仅限独立验证，未修改生产默认配置。
+
 ## Unreleased · Paired prefetch
 
 - Add an opt-in two-slot prefetch schedule, retain checked bytes across cache growth, and include offline replay and output parity tools. The historical timing traces are estimates only for the new layout.

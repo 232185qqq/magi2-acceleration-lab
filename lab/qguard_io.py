@@ -34,6 +34,9 @@ class Bank(Wide):
         self.lock=threading.Lock()
         self.slab=0
         self.closed=False
+        self.elastic=False
+        self.extension=None
+        self.growth_check={}
 
     def prepare(self,gpu):
         assert self.w.A==5 and gpu==3 and self.extra_local==0
@@ -48,13 +51,16 @@ class Bank(Wide):
                 trim.restype=ctypes.c_int
                 trim(0)
             self.w.report('bank available GiB',self.w.avail())
+        self.budget.pooled=self.elastic and self.online
         super().prepare(gpu)
         total=torch.cuda.get_device_properties(0).total_memory/2**30
         from cache_budget import slab_mib
         free=torch.cuda.mem_get_info()[0]/2**30
         peak=torch.cuda.max_memory_allocated()/2**30
-        mb=slab_mib(getattr(self,'valid_tokens',0),total,free,peak,
-                    getattr(self,'requested_slab',128))
+        requested=getattr(self,'requested_slab',128)
+        if requested>512 and not self.elastic:
+            raise ValueError('Larger banks require opt-in elastic cache')
+        mb=slab_mib(getattr(self,'valid_tokens',0),total,free,peak,min(requested,512))
         if mb and self.online:
             size=mb<<20
             assert len(self.ids)==10
@@ -69,6 +75,32 @@ class Bank(Wide):
                 torch.cuda.empty_cache()
         self.w.report('bankMiB',self.slab>>20,'per streamed layer')
 
+    def extend(self,current,requested,cuda,total,free):
+        from elastic_cache import extension_sizes
+        if self.extension is not None:
+            return 'already_extended'
+        args=[x/2**30 for x in (total,free,cuda.memory_reserved(),
+              cuda.max_memory_reserved(),cuda.max_memory_allocated())]
+        choices=extension_sizes(current,requested,*args)
+        self.growth_check=dict(zip(('total','free','reserved','peak_reserved','peak_allocated'),
+                                  (round(x,3) for x in args)))
+        self.growth_check.update(unit='GiB',attempted_MiB=[])
+        for size in choices:
+            self.growth_check['attempted_MiB'].append(size)
+            try:
+                more=torch.empty((8,(size-current)<<20),dtype=torch.uint8,device='cuda')
+            except cuda.OutOfMemoryError:
+                continue
+            # Only local reads may be outstanding here. Those cannot touch the cache.
+            with self.lock:
+                self.stream.wait_stream(cuda.current_stream())
+                self.extension=more
+                self.retained={i:self.slab for i in self.saved}
+                self.slab=size<<20
+            self.w.report('bankMiB',size,'from step 3, append checked suffix')
+            return 'appended'
+        return 'kept_after_allocation_failure' if choices else 'keep_reserve'
+
     def reconsider(self):
         """At the end of step two only local reads for step three may run."""
         from cache_budget import growth_mib
@@ -81,6 +113,8 @@ class Bank(Wide):
             return 'prefetch_in_progress'
         cuda=torch.cuda
         free,total=cuda.mem_get_info()
+        if getattr(self,'elastic',False):
+            return self.extend(current,requested,cuda,total,free)
         size=growth_mib(current,requested,total/2**30,free/2**30,
                         cuda.memory_reserved()/2**30,cuda.max_memory_reserved()/2**30,
                         cuda.max_memory_allocated()/2**30)
@@ -121,15 +155,19 @@ class Bank(Wide):
         else:
             self.pending[j,k]=self.io.submit(self.move,i,slot,k-2)
 
-    def copy(self,index,view,fill):
+    def copy(self,index,view,fill,start=0):
         with self.lock,torch.cuda.stream(self.stream):
             src=torch.frombuffer(view,dtype=torch.uint8)
-            dst=self.bank[index,:len(view)]
-            assert src.shape==dst.shape
-            if fill:
-                dst.copy_(src,non_blocking=True)
-            else:
-                src.copy_(dst,non_blocking=True)
+            from elastic_cache import spans
+            chunks=[self.bank] if self.extension is None else [self.bank,self.extension]
+            for part,pos,off,n in spans([p.shape[1] for p in chunks],len(view),start):
+                dst=chunks[part][index,pos:pos+n]
+                cpu=src[off:off+n]
+                assert dst.shape==cpu.shape
+                if fill:
+                    dst.copy_(cpu,non_blocking=True)
+                else:
+                    cpu.copy_(dst,non_blocking=True)
             self.stream.synchronize()
 
     def move(self,i,slot,index):
@@ -145,11 +183,28 @@ class Bank(Wide):
         assert 0<=used<=self.slab
         net,local,cache=split(parts,used)
         s=dict(online=True,recovered=False,cache_MiB=len(cache)>>20)
-        def read():
-            if hit:self.copy(index,cache,False)
+        def disk():
             disk_read(path,local,self.pool)
+            s['local_done_s']=time.monotonic()-start
+        def cached():
+            self.copy(index,cache,False)
+            s['cache_done_s']=time.monotonic()-start
+        def read():
+            if hit and getattr(self,'elastic',False):
+                from elastic_cache import overlap_copy
+                overlap_copy(self.check,cached,disk)
+            else:
+                if hit:cached()
+                disk()
             s['disk_s']=time.monotonic()-start
-        missed=transfer(self.net,net,read,lambda it:self.budget.read(url,n,it,i))
+        ended=[]
+        def remote(it):
+            ok=self.budget.read(url,n,it,i)
+            ended.append(time.monotonic()-start)
+            return ok
+        missed=transfer(self.net,net,read,remote)
+        s['net_done_s']=max(ended,default=0.)
+        s['local_scheduled_bytes']=sum(len(view) for _,view in local)
         s['download']=sum(len(v) for _,v in net)-sum(len(v) for _,v in missed)
         if missed:
             # Missing ranges are filled locally exactly once. Only timeouts
@@ -176,7 +231,10 @@ class Bank(Wide):
                 raise IOError('model file integrity error')
         elif self.slab and used<self.slab:
             mem=split(parts,self.slab)[2]
-            self.copy(index,mem,True)
+            if used and getattr(self,'elastic',False):
+                self.copy(index,mem,True,start=used)
+            else:
+                self.copy(index,mem,True)
             self.saved.add(i)
             self.retained.pop(i,None)
         s.update(total_s=time.monotonic()-start,hash_ok=True)
@@ -190,5 +248,7 @@ class Bank(Wide):
         finally:
             for pool in (self.io,self.net,self.first,self.check):
                 pool.shutdown(wait=True,cancel_futures=True)
+            self.budget.close()
             self.bank=None
+            self.extension=None
             self.stream=None

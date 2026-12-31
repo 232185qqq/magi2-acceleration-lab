@@ -76,3 +76,5 @@ Spark computes the selected blocks in full and summarizes the rest. The probe pl
 On these synthetic rows the relative L2 error against BF16 was approximately 0.032 for FP8 and 0.49–0.55 for Spark. This includes differences in sink handling and grouping. It does not measure perceptual quality. Spark stays in the standalone benchmark. No end-to-end speedup is inferred.
 
 [Experimental paired prefetch and exact output comparison](paired_io.md)
+
+[Elastic cache and verified cache reports](elastic_cache.md)

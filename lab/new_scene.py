@@ -22,7 +22,9 @@ def main():
     p.add_argument('scene', type=Path)
     p.add_argument('--seed', type=int)
     p.add_argument('--frames', type=int, choices=(188,250), default=250)
-    p.add_argument('--cache-mib',type=int,choices=[128,256,384,512],default=128)
+    p.add_argument('--cache-mib',type=int,choices=[128,256,384,512,640,768],default=128)
+    p.add_argument('--elastic-cache',action='store_true',
+                   help='Grow by appending verified segments. Requires --hybrid.')
     p.add_argument('--minutes',type=int,default=120)
     p.add_argument('--hybrid', action='store_true')
     p.add_argument('--execute', action='store_true')
@@ -32,6 +34,10 @@ def main():
     args=p.parse_args()
     if args.paired_io and not (args.direct_layout and args.hybrid):
         p.error('--paired-io requires --direct-layout and --hybrid')
+    if args.elastic_cache and not args.hybrid:
+        p.error('--elastic-cache requires --hybrid')
+    if args.cache_mib>512 and not args.elastic_cache:
+        p.error('Above 512 MiB requires --elastic-cache')
     seed=args.seed if args.seed is not None else 1+secrets.randbelow(2**31-2)
     if not 0<seed<2147483647 or not 1<=args.minutes<1440:
         p.error('Invalid seed or time budget')
@@ -45,12 +51,13 @@ def main():
     template=next(r for r in replay.read(replay.ROOT/'experiments/runs.json') if r['label']=='q07-low8')
     job=dict(template['parameters'],seed=seed,label='q-av8')
     job['cache_mib']=args.cache_mib
+    job['elastic_cache']=args.elastic_cache
     job['output_frames']=args.frames
     if (job['steps'],job['version'],job['strength'])!=(8,3,.65):
         raise ValueError('Unexpected base configuration')
     if not args.execute:
         print(json.dumps(dict(seed=seed,steps=8,version=3,strength=.65,frames=args.frames,
-            fps=25,refs=2,cache_mib=args.cache_mib,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,paired_io=args.paired_io,mode='plan')))
+            fps=25,refs=2,cache_mib=args.cache_mib,elastic_cache=args.elastic_cache,audio='EAR 44.1 kHz stereo',output='wan-av.mp4',direct_layout=args.direct_layout,paired_io=args.paired_io,mode='plan')))
         return
     if not __debug__ or not Path('MAGI-2-INT4.json').is_file():
         raise RuntimeError('Run in lab/ with assertions enabled')
@@ -115,6 +122,8 @@ def main():
         cmd.append('--direct-layout')
     if args.paired_io:
         cmd.append('--paired-io')
+    if args.elastic_cache:
+        cmd.append('--elastic-cache')
     cmd.extend(['--cache-mib',str(args.cache_mib),'--frames',str(args.frames)])
     subprocess.run(cmd,check=True)
     video=time.monotonic()-start

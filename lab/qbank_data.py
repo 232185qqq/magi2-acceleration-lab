@@ -8,7 +8,7 @@ def split(parts, cached, chunk=512<<20):
     # No new remote ranges. Retain only slices which would have required disk.
     large = [it for it in parts if len(it[1])==8*chunk]
     middle = [it for it in parts if len(it[1])==4*chunk]
-    assert len(large)==len(middle)==1 and 0<=cached<=chunk
+    assert len(large)==len(middle)==1 and 0<=cached<=chunk*3//2
     x,X=large[0]
     y,Y=middle[0]
     net=[(x+j*chunk,X[j*chunk:j*chunk+chunk]) for j in range(8)]
