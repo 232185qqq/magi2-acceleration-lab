@@ -90,7 +90,7 @@ if __name__ == '__main__':
             assert sha(args.samples / name) == expected, name
         print('Release video checksums OK')
     if args.cpu:
-        tests = ['qbank_test', 'qglint_test', 'qguard_test', 'qlayer_test', 'qread_test',
+        tests = ['qclear_test', 'qbank_test', 'qglint_test', 'qguard_test', 'qlayer_test', 'qread_test',
                  'qresidual_test', 'qsplit_test', 'qstripe_test', 'qstripe_hook_test', 'qsanity',
                  'qflow_test --numpy']
         for test in tests:
@@ -99,4 +99,4 @@ if __name__ == '__main__':
         for case in ('q07-native16', 'q07-low8', 'q07-mix8', 'q07-wash9'):
             subprocess.run([sys.executable, '-B', 'replay.py', case], cwd=ROOT / 'lab',
                            check=True, stdout=subprocess.DEVNULL)
-        print('OK: 11 CPU checks and four dry runs')
+        print(f'OK: {len(tests)} CPU checks and four dry runs')

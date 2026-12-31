@@ -2,6 +2,8 @@
 
 **NVIDIA RTX PRO 6000 96 GB 单卡实测** · MAGI-2 482B MoE · GPTQ INT4 · 720p 源片
 
+[**新增 · V40 远景修正三栏对比**](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.1.0/q07-wide-comparison.mp4) · [10 秒 V40B 成片](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.1.0/q07-clear40b.mp4) · [画质测量与复现](results/wide-v40.md)
+
 ### [▶ 在线播放《逐蝶》全版本对比 · 09:50](https://232185qqq.github.io/magi2-acceleration-lab/)
 
 [![点击观看 59 章完整对比。动图节选第 7 轮远景与近景，完整画质请看视频。](docs/preview.gif)](https://232185qqq.github.io/magi2-acceleration-lab/)

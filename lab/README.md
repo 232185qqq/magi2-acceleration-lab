@@ -38,6 +38,22 @@ python tools/fetch_dmd2.py both --dest lab/single_v2
 python tools/fetch_dmd2.py both --dest lab/single_v2 --verify-only
 ```
 
+## 加速组的注意力预检
+
+在现有空闲 GPU 上执行。三个测试会测量当前设备的误差、速度和回退行为，并在 single_v2 下写入设备测试结果。换硬件或更新依赖后请用新的工作目录进行测试。不要把其他机器的 JSON 复制过来。
+
+```bash
+cd lab
+mkdir -p -m 700 single_v2
+python qattn_full.py
+python qfrost.py 235785 fp8 bf16
+python qmix_test.py
+python -c "import qmix_attn as q; print(q.ready([1,2,3,4,5],.075)); q.close()"
+cd ..
+```
+
+验证未通过时先检查 cuDNN、显存及版本。V41 的试验入口是 `python lab/qclear_trial.py q07-low8`，默认仅打印方案。与 low8 相比，最后三步强度降到 0.52、0.32、0.12，最后两步停用 FP8。与 [V40 的后期处理](../results/wide-v40.md) 可独立测试。
+
 ## 实际运行
 
 以下命令将使用本机 GPU。在仅本人可写的工作目录中运行，不要同时启动多个任务。选择上面四个名称之一。
