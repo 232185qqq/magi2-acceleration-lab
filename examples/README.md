@@ -1,6 +1,8 @@
 # 原片与复现
 
-[在线播放全版本对比](https://232185qqq.github.io/magi2-acceleration-lab/) · [下载完整 MP4](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4) · [章节表](../docs/chapters.json)
+[English](README.en.md) · **简体中文**
+
+[在线播放全版本对比](https://232185qqq.github.io/magi2-acceleration-lab/zh/) · [下载完整 MP4](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4) · [章节表](../docs/chapters.json)
 
 全片 9 分 50 秒，59 章，2560 × 1440，25 fps，源片为 720p。下载文件共 816,829,059 字节，SHA-256 为 `603cba83e72d9553eb4a03fe9493d258fb852e20b3939e39279b182e23f0d719`。以下校验和样片复现只需要另附的 8 条视频。
 

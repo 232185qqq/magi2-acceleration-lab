@@ -62,6 +62,33 @@ def check():
     variants = table('variants.csv')
     assert len({v['原片 SHA-256'] for v in variants}) == len(variants) == 206
     assert len({v['底片'] for v in variants}) == 37
+    # The English export must preserve the original run data and all panel timings.
+    english = table('timing.en.csv')
+    assert len(english) == len(timing)
+    for orig, row in zip(timing.values(), english, strict=True):
+        assert len(orig) == len(row)
+        assert all(a == b for i, (a, b) in enumerate(zip(orig.values(), row.values()))
+                   if i not in (2, 9)), row['run']
+    panels = table('chapters.en.csv')
+    zh = j('docs/chapters.json')
+    en = j('docs/chapters.en.json')
+    assert len(zh) == len(en) == 59
+    assert len(panels) == 230
+    originals = {r['原片 SHA-256']: r for r in variants}
+    assert {r['sha256'] for r in panels} == set(originals)
+    for i, (a, b) in enumerate(zip(zh, en, strict=True)):
+        assert a['time'] == b['time'] == i * 10
+        stamp = f'{i // 6:02d}:{i % 6}0'
+        group = [r for r in panels if r['start'] == stamp]
+        assert ''.join(r['panel'] for r in group) == ('AB' if i < 3 else 'ABCD')
+        for r in group:
+            assert r['chapter'] == b['title']
+            v = originals[r['sha256']]
+            for key, source in [('generation_equiv_s','完整生成折算秒'), ('post_s','额外处理秒'),
+                                ('total_equiv_s','含处理总秒'), ('steps','步数'),
+                                ('reused_steps','复用步数'), ('source_fps','源帧率')]:
+                assert float(r[key]) == float(v[source]), (r['start'], key)
+    print('OK: English run data, 59 bilingual chapters, 230 panels')
     assert len(j('lab/MAGI-2-INT4.json')['siblings']) == 36
     weights = (ROOT / 'weights/MAGI2-16to12-R16-v1.safetensors').read_bytes()
     size = int.from_bytes(weights[:8], 'little')

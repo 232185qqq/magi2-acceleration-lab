@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐蝶 · MAGI-2 INT4 视频生成对比 | RTX PRO 6000 单卡实测</title>
+<meta name="description" content="对照 16 步与 8 步的生成时间和画质，查看 59 章、206 个视频版本。">
+<link rel="canonical" href="https://232185qqq.github.io/magi2-acceleration-lab/zh/">
+<link rel="alternate" hreflang="en" href="https://232185qqq.github.io/magi2-acceleration-lab/">
+<link rel="alternate" hreflang="zh-CN" href="https://232185qqq.github.io/magi2-acceleration-lab/zh/">
+<link rel="alternate" hreflang="x-default" href="https://232185qqq.github.io/magi2-acceleration-lab/">
+<meta property="og:title" content="逐蝶 · MAGI-2 INT4 视频生成对比 | RTX PRO 6000 单卡实测">
+<meta property="og:description" content="对照 16 步与 8 步的生成时间和画质，查看 59 章、206 个视频版本。">
+<meta property="og:image" content="https://232185qqq.github.io/magi2-acceleration-lab/r07.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header>
+<div><h1>逐蝶 · MAGI-2 全版本对比</h1>
+<p>NVIDIA RTX PRO 6000 96 GB 单卡推理 · 720p 源片</p></div>
+<nav><a id="language" lang="en" href="../">English</a>
+<a href="https://github.com/232185qqq/magi2-acceleration-lab/blob/main/README.zh-CN.md">GitHub</a>
+<a href="https://github.com/232185qqq/magi2-acceleration-lab/blob/main/results/timing.csv">耗时记录</a>
+<a class="primary" href="https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4">下载完整影片 · 817 MB</a></nav>
+</header>
+<div class="mode"><a id="short-link" href="?demo=1">10 秒预览 · 16 步与 8 步</a>
+<a id="long-link" href="./">完整对比 · 9 分 50 秒</a></div>
+<noscript><a href="../r07.mp4">打开预览视频</a></noscript>
+<div id="demo" hidden>
+<video id="sample" controls playsinline muted preload="metadata" poster="../r07.jpg" aria-label="第 7 轮左右对比" data-src="../r07.mp4"></video>
+<p class="note">左侧原生 16 步用时 79 分 14 秒，右侧 DMD2 V3 权重 0.65，8 步用时 31 分 24 秒。前 5 秒看水面反光，切镜后看蝴蝶与发丝。两组的注意力与读盘方案也有差异。</p>
+<a href="?t=100">查看第 7 轮四组结果 →</a>
+</div>
+<section id="full" hidden>
+<div>
+<video id="film" controls playsinline muted preload="metadata" poster="../cover.jpg" aria-label="全部 59 章" data-src="https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4"></video>
+<div class="controls">
+<strong id="title">逐蝶 · 09:50</strong>
+<button id="prev">上一章</button><button id="next">下一章</button><button id="r7">观看第 7 轮</button><button id="copy">复制章节链接</button>
+</div>
+<p>37 条底片 · 206 个版本 · 1440p 对照画面。前三章上排看全景，下排看两倍放大的局部。</p>
+</div>
+<aside><div class="bar"><h2>章节</h2><span class="time" id="count">59</span></div><div id="list" data-src="../chapters.json" aria-label="章节跳转"></div></aside>
+</section>
+<p class="warning" id="error" hidden>播放失败。可下载完整影片，或打开 <a href="../r07.mp4">10 秒 MP4</a>.</p>
+<footer><span>复用步骤按完整生成折算。 <a href="https://github.com/232185qqq/magi2-acceleration-lab/blob/main/results/variants.csv">版本数据</a></span>
+<span>非商业研究用途 · <a href="https://github.com/232185qqq/magi2-acceleration-lab/blob/main/licenses/MAGI-LICENSE">MAGI 模型许可</a> · <a href="https://github.com/232185qqq/magi2-acceleration-lab/blob/main/NOTICE">声明</a></span></footer>
+</main>
+<script src="../player.js"></script>
+</body>
+</html>

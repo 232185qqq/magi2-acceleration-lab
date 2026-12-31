@@ -1,4 +1,10 @@
-# 版本记录
+# Releases · 版本记录
+
+## v1.2.0 · English benchmark edition / 英文版
+
+- Rebuilt 59 English chapters from 206 distinct source variants. Preserved the Chinese edition, original prompts and measurements.
+- Added a 10-second preview, bilingual playback with shared timecodes, translated setup and validation notes, and English CSV exports.
+- 新增英文版 59 章对比片、双语选章播放器、英文复现文档和计时表。原版保留在[中文首页](README.zh-CN.md)。
 
 ## v1.1.0 · 远景修正
 

@@ -1,5 +1,7 @@
 # V40 · 拱廊远景
 
+[English](wide-v40.en.md) · **简体中文**
+
 [5 秒三栏原尺寸局部对比](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.1.0/q07-wide-comparison.mp4) · [10 秒 V40B 成片](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.1.0/q07-clear40b.mp4) · [10 秒较轻处理 V40A](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.1.0/q07-clear40.mp4)
 
 同一个 R07 的两条底片。左栏原生 16 步，中栏 V3 8 步 0.65，右栏是对中栏做 V40B 后期。上排看整幅光线，中排看石柱与城堡，下排看水面。三栏底片的画面和运镜有细微差异，判断后期效果请对比中栏和右栏。

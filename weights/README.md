@@ -1,5 +1,7 @@
 # MAGI-2 INT4 V1 实验权重说明
 
+[English](README.en.md) · **简体中文**
+
 **本文件夹的 R16 是基于 MAGI-2 的非官方修改，仅供非商业研究，适用 [MAGI 协议](../licenses/MAGI-LICENSE) 及附件和 [NOTICE](../NOTICE)。**
 
 本目录是 432p 前期方法验证，不能代替 720p 筛选成绩。输出为 768×432，原生 12.5 fps，65 帧按 13 fps 封装成 5 秒。仅生成画面。

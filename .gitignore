@@ -22,6 +22,7 @@ scratch/
 runs/
 *.mp4
 !examples/r16.mp4
+!docs/r07.mp4
 *.zip
 *.part
 *.onnx

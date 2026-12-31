@@ -1,0 +1,238 @@
+[
+  {
+    "time": 0,
+    "title": "16 steps vs. 9 with finishing"
+  },
+  {
+    "time": 10,
+    "title": "16 steps vs. 8 with finishing"
+  },
+  {
+    "time": 20,
+    "title": "Before and after processing"
+  },
+  {
+    "time": 30,
+    "title": "Pilot clips, different seeds"
+  },
+  {
+    "time": 40,
+    "title": "R01 · Baseline and final step"
+  },
+  {
+    "time": 50,
+    "title": "R02 · Balanced vs. detail"
+  },
+  {
+    "time": 60,
+    "title": "R03 · Multi-step correction"
+  },
+  {
+    "time": 70,
+    "title": "R04 · Mixed precision"
+  },
+  {
+    "time": 80,
+    "title": "R05 · Native start"
+  },
+  {
+    "time": 90,
+    "title": "R06 · V3 vs. V4"
+  },
+  {
+    "time": 100,
+    "title": "R07 · Strength and refinement"
+  },
+  {
+    "time": 110,
+    "title": "R08 · First and last steps"
+  },
+  {
+    "time": 120,
+    "title": "R09 · Low strength, V3 vs. V4"
+  },
+  {
+    "time": 130,
+    "title": "Pilot clips · Motion denoising"
+  },
+  {
+    "time": 140,
+    "title": "Waterline · Fine lines and decoding"
+  },
+  {
+    "time": 150,
+    "title": "R01 · Turbo decode"
+  },
+  {
+    "time": 160,
+    "title": "R01 · Detail 1/2"
+  },
+  {
+    "time": 170,
+    "title": "R01 · Detail 2/2"
+  },
+  {
+    "time": 180,
+    "title": "R02 · Turbo decode"
+  },
+  {
+    "time": 190,
+    "title": "R02 · Detail 1/3"
+  },
+  {
+    "time": 200,
+    "title": "R02 · Detail 2/3"
+  },
+  {
+    "time": 210,
+    "title": "R02 · Detail 3/3"
+  },
+  {
+    "time": 220,
+    "title": "R03 · Wan vs. Turbo"
+  },
+  {
+    "time": 230,
+    "title": "R03 · Detail 1/3"
+  },
+  {
+    "time": 240,
+    "title": "R03 · Detail 2/3"
+  },
+  {
+    "time": 250,
+    "title": "R03 · Detail 3/3"
+  },
+  {
+    "time": 260,
+    "title": "R04 · Turbo decode"
+  },
+  {
+    "time": 270,
+    "title": "R04 · Detail 1/6"
+  },
+  {
+    "time": 280,
+    "title": "R04 · Detail 2/6"
+  },
+  {
+    "time": 290,
+    "title": "R04 · Detail 3/6"
+  },
+  {
+    "time": 300,
+    "title": "R04 · Detail 4/6"
+  },
+  {
+    "time": 310,
+    "title": "R04 · Detail 5/6"
+  },
+  {
+    "time": 320,
+    "title": "R04 · Detail 6/6"
+  },
+  {
+    "time": 330,
+    "title": "R05 · Turbo decode"
+  },
+  {
+    "time": 340,
+    "title": "R05 · Detail 1/5"
+  },
+  {
+    "time": 350,
+    "title": "R05 · Detail 2/5"
+  },
+  {
+    "time": 360,
+    "title": "R05 · Detail 3/5"
+  },
+  {
+    "time": 370,
+    "title": "R05 · Detail 4/5"
+  },
+  {
+    "time": 380,
+    "title": "R05 · Detail 5/5"
+  },
+  {
+    "time": 390,
+    "title": "R06 · Wan vs. Turbo"
+  },
+  {
+    "time": 400,
+    "title": "R06 · Detail 1/3"
+  },
+  {
+    "time": 410,
+    "title": "R06 · Detail 2/3"
+  },
+  {
+    "time": 420,
+    "title": "R06 · Detail 3/3"
+  },
+  {
+    "time": 430,
+    "title": "R07 · Turbo decode"
+  },
+  {
+    "time": 440,
+    "title": "R07 · Detail 1/4"
+  },
+  {
+    "time": 450,
+    "title": "R07 · Detail 2/4"
+  },
+  {
+    "time": 460,
+    "title": "R07 · Detail 3/4"
+  },
+  {
+    "time": 470,
+    "title": "R07 · Detail 4/4"
+  },
+  {
+    "time": 480,
+    "title": "R08 · Turbo decode"
+  },
+  {
+    "time": 490,
+    "title": "R08 · Detail 1/5"
+  },
+  {
+    "time": 500,
+    "title": "R08 · Detail 2/5"
+  },
+  {
+    "time": 510,
+    "title": "R08 · Detail 3/5"
+  },
+  {
+    "time": 520,
+    "title": "R08 · Detail 4/5"
+  },
+  {
+    "time": 530,
+    "title": "R08 · Detail 5/5"
+  },
+  {
+    "time": 540,
+    "title": "R09 · Wan vs. Turbo"
+  },
+  {
+    "time": 550,
+    "title": "R09 · Detail 1/1"
+  },
+  {
+    "time": 560,
+    "title": "24 fps · 1/3"
+  },
+  {
+    "time": 570,
+    "title": "24 fps · 2/3"
+  },
+  {
+    "time": 580,
+    "title": "24 fps · 3/3"
+  }
+]
