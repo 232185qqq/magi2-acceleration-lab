@@ -92,4 +92,37 @@ def run():
         assert s['recovered'] and w.stop_net.is_set() and bytes(a[5:])==base[5:]
     print('bank reader OK: byte coverage, missed range, hash, 2 slots, bad cache recovery')
 
+    # Emulate a completed mixed step. New slots must be repopulated before use.
+    fake=types.SimpleNamespace(mem_get_info=lambda:(35<<30,96<<30),
+        memory_reserved=lambda:60<<30,max_memory_reserved=lambda:84<<30,
+        max_memory_allocated=lambda:81<<30,current_stream=lambda:None,
+        OutOfMemoryError=MemoryError)
+    test=Test()
+    test.w.report=lambda *args:None
+    test.requested_slab=512
+    test.closed=False
+    test.slab=128<<20
+    test.bank=object()
+    old=test.bank
+    test.stream=types.SimpleNamespace(wait_stream=lambda _:None)
+    test.lock=ns['threading'].Lock()
+    test.saved={26,28}
+    test.verified={26:'verified'}
+    test.pending={(2,0):object(), (2,1):object(), (2,2):object()}
+    assert test.reconsider()=='prefetch_in_progress'
+    del test.pending[2,2]
+    ns['torch'].cuda=fake
+    ns['torch'].uint8=object()
+    def fail(*a,**kw):
+        raise MemoryError()
+    ns['torch'].empty=fail
+    assert test.reconsider()=='kept_after_allocation_failure'
+    assert test.bank is old and test.saved=={26,28}
+    ns['torch'].empty=lambda shape,**kw:shape
+    assert test.reconsider()=='expanded'
+    assert test.slab==512<<20 and test.bank==(8,512<<20)
+    assert not test.saved and test.verified=={26:'verified'}
+    assert test.reconsider()=='unchanged'
+    print('Cache growth at step boundary: concurrent-read, OOM, refill and digest checks passed')
+
 if __name__=='__main__':run()

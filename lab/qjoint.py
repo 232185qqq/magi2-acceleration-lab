@@ -85,7 +85,9 @@ def run(w,data):
   engine.requested_slab=data.get('cache_mib',128)
   engine.prepare(gpu)
   h['ram_changes']=engine.history
-  h['bank']=dict(chunk_MiB=engine.slab>>20,network_workers=9,disk_workers=4,slots=2)
+  h['bank']=dict(chunk_MiB=engine.slab>>20,network_workers=9,disk_workers=4,slots=2,
+                 requested_MiB=engine.requested_slab,valid_tokens=engine.valid_tokens,
+                 history=[dict(step=1,chunk_MiB=engine.slab>>20)])
   h['read_events']=engine.budget.events
   h['stream']=list(w.stream)
   clean()
@@ -152,6 +154,9 @@ def run(w,data):
       h['stopped_after_two']=True
       mark()
       return dict(passed=False,projected=h['estimated'],completed=2)
+     decision=engine.reconsider()
+     h['bank']['chunk_MiB']=engine.slab>>20
+     h['bank']['history'].append(dict(step=3,chunk_MiB=engine.slab>>20,decision=decision))
     mark()
    clean()
    video=c.video
@@ -188,4 +193,3 @@ def run(w,data):
   w.pipe.src=None
   clean()
   if not (success and h['keep_resident'] and len(w.gpu)==3):swap(w,prev)
-

@@ -51,6 +51,8 @@ new_scene.py 和两个 V3 八步复现实验支持追加 `--direct-layout`。去
 
 `--hybrid --cache-mib 512` 允许在充足显存下为后八个流式层分别缓存最多 512 MiB。本机默认 128 MiB。按序列长度、可用显存、预估峰值和已测峰值自动降低上限。短序列不超过 18 万个位置时才使用较低的工作集估计。每步最多多命中 3 GiB 的本地数据，首步需要填充。网络范围、下载线程数、摘要检查和异常回退保持不变。查看 timing.json 下的 bank.chunk_MiB 和每步等待时间，不能从命中量直接推算耗时。
 
+混合读取若开始时未达到申请上限，第 2 步完成后会再检查一次显存峰值、空闲空间及其他进程占用。只在预取队列仅剩下一步的两个本地读取时尝试扩容。分配失败保留原缓存，扩容成功要重新填充并验证后才能命中。请查 bank.history 中的每层实际容量，以及 rows[].hybrid[].cache_MiB 中的实际复用量。该扩容路径仅通过离线测试。
+
 ### 独立的稀疏注意力微基准
 
 在空闲的兼容 Linux GPU 上使用隔离环境，需匹配的 PyTorch、cuDNN 前端和 comfy-kitchen 0.2.45。运行命令示例为 `python attention_probe.py --tokens 177753 --report scratch-probe.json`。该报告比较同一组人造张量在 BF16、FP8、Spark 40% 与 30% 下的耗时，含布局转换。只测注意力，不读取用户素材。参考 [MAGI-2 ComfyUI 的后端说明](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/f11ff6f3f2950566ed26a1c3c7192b9f974c460b/ATTENTION.md)和 [Comfy Kitchen](https://github.com/Comfy-Org/comfy-kitchen)。

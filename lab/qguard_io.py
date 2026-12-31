@@ -54,7 +54,7 @@ class Bank(Wide):
         peak=torch.cuda.max_memory_allocated()/2**30
         mb=slab_mib(getattr(self,'valid_tokens',0),total,free,peak,
                     getattr(self,'requested_slab',128))
-        if mb:
+        if mb and self.online:
             size=mb<<20
             assert len(self.ids)==10
             try:
@@ -67,6 +67,37 @@ class Bank(Wide):
                 self.stream=None
                 torch.cuda.empty_cache()
         self.w.report('bankMiB',self.slab>>20,'per streamed layer')
+
+    def reconsider(self):
+        """At the end of step two only local reads for step three may run."""
+        from cache_budget import growth_mib
+        current=self.slab>>20
+        requested=getattr(self,'requested_slab',128)
+        if (current==0 or current>=requested or self.closed or self.stop_net.is_set()
+                or self.budget.disabled() or not self.saved):
+            return 'unchanged'
+        if set(self.pending)!={(2,0),(2,1)}:
+            return 'prefetch_in_progress'
+        cuda=torch.cuda
+        free,total=cuda.mem_get_info()
+        size=growth_mib(current,requested,total/2**30,free/2**30,
+                        cuda.memory_reserved()/2**30,cuda.max_memory_reserved()/2**30,
+                        cuda.max_memory_allocated()/2**30)
+        if size<=current:
+            return 'keep_reserve'
+        try:
+            replacement=torch.empty((8,size<<20),dtype=torch.uint8,device='cuda')
+        except cuda.OutOfMemoryError:
+            return 'kept_after_allocation_failure'
+        # Neither of the two pending reads touches the bank. Never interpret a
+        # partially filled larger slot as a hit. Retain all checksum records.
+        with self.lock:
+            self.stream.wait_stream(cuda.current_stream())
+            self.bank=replacement
+            self.slab=size<<20
+            self.saved.clear()
+        self.w.report('bankMiB',size,'from step 3, refill once')
+        return 'expanded'
 
     def schedule(self,j,k):
         if k>=len(self.ids):

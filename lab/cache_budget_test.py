@@ -24,3 +24,14 @@ for unit in [16,64,256]:
             filled[offset:offset+len(view)]=bytes([1])*len(view)
         assert all(filled) and bytes(rebuilt)==raw
 print('Cache budget and data coverage OK, 0/128/256/384/512 MiB layouts')
+
+from cache_budget import growth_mib
+assert growth_mib(128,512,95.6,35,60,84,81)==512
+assert growth_mib(128,512,95.6,35,60,87,85)==256
+assert growth_mib(128,512,95.6,35,60,89,88)==128
+assert growth_mib(128,512,95.6,20,60,84,81)==128
+assert growth_mib(128,512,95.6,9,86,86,80)==128
+assert growth_mib(0,512,95.6,36,59,80,79)==0
+assert growth_mib(128,128,95.6,35,60,84,81)==128
+assert growth_mib(128,512,95.6,35,60,float("nan"),80)==128
+print("Measured cache growth respects peak reserves, external allocations and request caps")

@@ -56,6 +56,8 @@ Pass `--frames 188` to new_scene.py for 7.52 seconds at 25 fps. This uses 48 lat
 
 With `--hybrid --cache-mib 512`, up to 512 MiB can be cached on each of the last eight streaming layers. The default is 128 MiB. Available memory, measured peak, sequence length and a working-set estimate can reduce the amount. Only sequences up to 180,000 positions qualify for a smaller working-set estimate. A full cache avoids at most 3 additional GiB of local reads on subsequent steps. The network ranges, thread counts, integrity checks and fallback are unchanged. Check `bank.chunk_MiB` and actual wait times in timing.json.
 
+For a hybrid run that starts below the requested size, the sampler checks once after step two. It only grows the cache if the observed GPU peak, current free space and external allocations leave enough headroom. At most two local reads may be pending. The old bank stays intact on allocation failure. New slots must be filled and verified before hits count again. Compare the requested size with actual per-layer capacity in bank.history and the bytes reused per step in rows[].hybrid[].cache_MiB. This path has offline tests only.
+
 ### Standalone sparse attention probe
 
 Use a separate compatible Linux environment on an idle GPU with PyTorch, the cuDNN frontend and comfy-kitchen 0.2.45. Run `python attention_probe.py --tokens 177753 --report scratch-probe.json` from lab/. The probe compares BF16, FP8 and two Spark retention ratios on the same synthetic data, including layout conversion. No media input is read. See [MAGI-2 ComfyUI attention research](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/f11ff6f3f2950566ed26a1c3c7192b9f974c460b/ATTENTION.md) and [Comfy Kitchen](https://github.com/Comfy-Org/comfy-kitchen).
