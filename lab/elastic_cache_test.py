@@ -8,7 +8,7 @@ import threading
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
-from elastic_cache import extension_sizes, overlap_copy, spans
+from elastic_cache import initial_sizes, extension_sizes, overlap_copy, spans
 from qbank_data import split
 from qguard_test import make, stub
 
@@ -36,6 +36,18 @@ class Rows:
 
 def exercise():
     mib=1<<20
+    def first(n=181967,frames=188,free=35,res=60,peak=61,cap=512,pro=True):
+        return initial_sizes(n,frames,95.59,free,res,peak,59,cap,pro6000=pro)
+    assert first()==(512,384,256,128)
+    assert first(cap=768)==first()
+    assert first(n=182000)==first()
+    assert first(n=182001)==(128,)
+    assert first(n=235825,frames=250)==(128,)
+    assert first(pro=False)==(128,)
+    assert first(free=30)[0:1]!=(512,)
+    assert first(peak=86)==(128,)
+    assert first(cap=256)==(256,128)
+    assert not first(free=float('nan'))
     assert extension_sizes(128,768,96,13,82,82,81)==(768,640,512,384,256)
     assert extension_sizes(128,512,96,13,82,82,81)[0]==512
     assert extension_sizes(128,768,96,13,82,85,81)[0]==384

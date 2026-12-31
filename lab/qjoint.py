@@ -84,6 +84,7 @@ def run(w,data):
   engine.valid_tokens=c.inputs['valid']
   engine.requested_slab=data.get('cache_mib',128)
   engine.elastic=bool(data.get('elastic_cache',False))
+  engine.frame_count=frames
   engine.prepare(gpu)
   h['ram_changes']=engine.history
   h['bank']=dict(chunk_MiB=engine.slab>>20,network_workers=9,disk_workers=4,slots=2,

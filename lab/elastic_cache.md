@@ -28,7 +28,7 @@ For an authorized A/B test on a separate idle GPU, follow the [setup guide](audi
 
 The two local-only reads are unchanged. Each of eight hybrid reads can cache part of its local slice. A larger capacity cannot reduce the nine public ranges by itself. The table states byte limits, not a wall-time guarantee.
 
-The initial cap stays at 512 MiB or below. After step two, growth may occur only with the first two local reads pending. The budget deducts the observed peak reservation and other clients' current usage and leaves at least 7.125 GiB of estimated headroom for a new extension. The loader tries smaller extensions on allocation failure. The first step fills the initial allocation. On the first step after growth, only the old verified prefix can count toward a hit. The new suffix must be filled and verified before it can be used. Pressure, fallback or a failed check can prevent a full hit.
+The initial cap stays at 512 MiB or below. On the opt-in path a 188-frame RTX PRO 6000 Blackwell Server Edition job with 172,801 to 182,000 sequence positions and at least 95.5 GiB total VRAM can start at 512 MiB. The budget uses the larger of the observed reserved peak and 83.5 GiB before adding the bank. It subtracts measured external usage and leaves at least 7.125 GiB of estimated headroom. This is a profile-based estimate, not a guarantee against memory pressure. Other shapes keep the previous initial caps. Allocation failures step down through smaller sizes. After step two, growth may occur only with the first two local reads pending. The budget deducts the observed peak reservation and other clients' current usage and leaves at least 7.125 GiB of estimated headroom for a new extension. The loader tries smaller extensions on allocation failure. The first step fills the initial allocation. On the first step after growth, only the old verified prefix can count toward a hit. The new suffix must be filled and verified before it can be used. Pressure, fallback or a failed check can prevent a full hit.
 
 ### Reading a real run
 
@@ -45,7 +45,7 @@ The comparison gate rejects changed inputs and checks the final latent digests, 
 
 `--elastic-cache` 是独立的可选实验。扩容只申请新增空间，保留已校验的缓存部分。缓存回读和本地磁盘读取写入互不重叠的内存区域，可以并行。9 个网络线程各自复用本次任务的连接，原来的远端读取范围、错误处理、冷却和校验不变。采样步数、精度保护、帧率、模型、LoRA 和解码器均保持原设置。
 
-启动时每层最多 512 MiB。完成前两步后，根据显存峰值、其他程序占用和剩余空间决定能否扩容。扩容时预计至少保留 7.125 GiB 余量。新增显存分配失败会尝试更小档位。640 和 768 MiB 仅供独立验证。缓存增大后，下一步先复用旧部分并填充新部分，再下一步才可能全部命中。更少的磁盘读取不直接等于耗时按比例下降。
+启动时每层最多 512 MiB。仅在分段缓存实验中，为 RTX PRO 6000 Blackwell 服务器版、至少 95.5 GiB 显存、188 帧且序列长度为 172801 至 182000 的任务增加起始容量评估。以 83.5 GiB 和已观测的保留显存峰值中更高的一项为工作集估计，扣除外部占用并预计保留 7.125 GiB 余量。分配失败自动逐级降档，其他机型与长度保留原起始上限。完成前两步后，根据显存峰值、其他程序占用和剩余空间决定能否扩容。扩容时预计至少保留 7.125 GiB 余量。新增显存分配失败会尝试更小档位。640 和 768 MiB 仅供独立验证。缓存增大后，下一步先复用旧部分并填充新部分，再下一步才可能全部命中。更少的磁盘读取不直接等于耗时按比例下降。
 
 用上方 sampling_report.py 读取本地结果目录。requested_mib 是申请值，bank_mib 是实际容量，verified_cache_mib 是每步确认读到的缓存总量。full_512_steps 表示当步八层各自至少命中 512 MiB，排除回退和校验异常。只有申请参数和容量不能证明已命中。分别检查采样秒数和包含加载、编码、解码、封装的任务总时间。
 

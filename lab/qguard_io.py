@@ -60,8 +60,15 @@ class Bank(Wide):
         requested=getattr(self,'requested_slab',128)
         if requested>512 and not self.elastic:
             raise ValueError('Larger banks require opt-in elastic cache')
-        mb=slab_mib(getattr(self,'valid_tokens',0),total,free,peak,min(requested,512))
-        if mb and self.online:
+        tokens=getattr(self,'valid_tokens',0)
+        mb=slab_mib(tokens,total,free,peak,min(requested,512))
+        choices=(mb,) if mb else ()
+        if self.elastic:
+            from elastic_cache import initial_sizes
+            choices=initial_sizes(tokens,self.frame_count,total,free,
+                torch.cuda.memory_reserved()/2**30,torch.cuda.max_memory_reserved()/2**30,
+                peak,requested,pro6000='RTX PRO 6000 Blackwell Server Edition' in torch.cuda.get_device_name(0))
+        for mb in (choices if self.online else ()):
             size=mb<<20
             assert len(self.ids)==10
             try:
@@ -69,6 +76,7 @@ class Bank(Wide):
                 self.stream=torch.cuda.Stream()
                 self.stream.wait_stream(torch.cuda.current_stream())
                 self.slab=size
+                break
             except torch.cuda.OutOfMemoryError:
                 self.bank=None
                 self.stream=None

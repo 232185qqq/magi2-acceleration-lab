@@ -44,3 +44,32 @@ def overlap_copy(executor, copy, read):
         read()
     finally:
         future.result()
+
+
+def initial_sizes(tokens, frames, total, free, reserved, peak_reserved, peak_allocated,
+                  requested, *, pro6000):
+    """Starting sizes for the optional elastic path. No change to production defaults.
+
+    Measured 188-frame runs fit near 81 GiB allocated with a 1 GiB bank.
+    Allow a conservative 83.5 GiB working set before the bank on that shape.
+    Reject any inconsistent counter snapshot and retain the long-run floor
+    for uncalibrated shapes. Initial bank size never exceeds 4 GiB.
+    """
+    if requested not in (128,256,384,512,640,768):
+        raise ValueError('invalid cache cap')
+    vals=(total, free, reserved, peak_reserved, peak_allocated)
+    if any(not isfinite(v) or v<0 for v in vals):
+        return ()
+    if not (0 < free <= total and reserved <= peak_reserved <= total and peak_allocated<=peak_reserved):
+        return ()
+    calibrated=(pro6000 and frames==188 and 172800<tokens<=182000 and total>=95.5)
+    # Leave the production admission rule intact for larger inputs and other GPUs.
+    if not calibrated:
+        from cache_budget import slab_mib
+        limit=slab_mib(tokens,total,free,peak_allocated,min(requested,512))
+    else:
+        external=max(0.,total-free-reserved)
+        headroom=min(free,total-external-max(83.5,peak_reserved))
+        limit=max((x for x in (128,256,384,512)
+                   if x<=requested and headroom>=7.125+x/128),default=0)
+    return tuple(x for x in (512,384,256,128) if x<=limit)
