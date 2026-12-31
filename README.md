@@ -1,6 +1,14 @@
 # 逐蝶 · MAGI-2 INT4 加速实验
 
-**10 秒、720p、两张参考图。同一条镜头从拱廊远景切到精灵近景，8 步能省多少时间，又损失了什么？**
+**NVIDIA RTX PRO 6000 96 GB 单卡实测** · MAGI-2 482B MoE · GPTQ INT4 · 720p 源片
+
+### [▶ 在线播放《逐蝶》全版本对比 · 09:50](https://232185qqq.github.io/magi2-acceleration-lab/)
+
+[![点击观看 59 章完整对比。动图节选第 7 轮远景与近景，完整画质请看视频。](docs/preview.gif)](https://232185qqq.github.io/magi2-acceleration-lab/)
+
+[从头播放](https://232185qqq.github.io/magi2-acceleration-lab/)　·　[01:40 直达第 7 轮](https://232185qqq.github.io/magi2-acceleration-lab/?t=100)　·　[01:46 看人物近景](https://232185qqq.github.io/magi2-acceleration-lab/?t=106)　·　[下载完整 MP4 · 817 MB](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4)
+
+37 条底片、206 个版本，按 59 个章节对照步数和耗时。上方动图是压缩预览。完整视频将 720p 源片排在 2560 × 1440 画布上，建议全屏比较远塔、水纹、人物发丝和蝶翼。
 
 [下载第 7 轮同步对比视频](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/R07-native16-vs-v3-low8.mp4) · [原片与后期复现素材](https://github.com/232185qqq/magi2-acceleration-lab/releases/tag/v1.0.0) · [实验权重](weights/) · [九轮参数](experiments/runs.json) · [逐次计时](results/timing.csv)
 
@@ -10,7 +18,9 @@
 | --- | --- |
 | ![白发精灵的正侧背三视图](references/court/elf.png) | ![阳光下的拱廊与浅水庭院](references/court/arcade.png) |
 
-## 先看第 7 轮
+## 第 7 轮 · 8 步能省多少时间，画质有何差异？
+
+**测试硬件为 NVIDIA RTX PRO 6000 96 GB。** 两台机器分别进行单卡推理，表内每项时间对应一张卡。
 
 [完整中文提示词](prompts/R07.txt) · 固定种子 `796715211` · 1280 × 720 · 25 fps · 250 帧 · Wan 解码。参考图不绑定到首尾帧。建议先看前 3 秒的石柱、远处城堡和水纹，再看第 6 秒后的发丝、手指和蝶翼。
 
@@ -65,7 +75,7 @@ python tools/fetch_dmd2.py both --dest lab/single_v2 --verify-only
 | 不同解码与后期版本 | [206 条去重记录](results/variants.csv) · [116 条后期参数](experiments/finishing.json) |
 | 第 7 轮局部测量 | [计算脚本](tools/compare.py) · [按区域列出的数据](results/R07-regions.txt) |
 
-206 个版本来自 37 条有成片的底片，包含重解码、降噪、细节处理和帧率实验。统计总算力时不能把这些版本的完整耗时直接相加。发布页只选了可复核的样片，没有打包整个素材库。
+206 个版本来自 37 条有成片的底片，包含重解码、降噪、细节处理和帧率实验。统计总算力时不能把这些版本的完整耗时直接相加。完整合集涵盖全部 206 个版本，其中部分画面会在不同章节重复出现，方便对照。发布页另附 8 条可单独下载的样片。
 
 ## 来源与许可范围
 

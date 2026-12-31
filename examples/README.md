@@ -1,5 +1,9 @@
 # 原片与复现
 
+[在线播放全版本对比](https://232185qqq.github.io/magi2-acceleration-lab/) · [下载完整 MP4](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/MAGI-2-all-versions-1440p.mp4) · [章节表](../docs/chapters.json)
+
+全片 9 分 50 秒，59 章，2560 × 1440，25 fps，源片为 720p。下载文件共 816,829,059 字节，SHA-256 为 `603cba83e72d9553eb4a03fe9493d258fb852e20b3939e39279b182e23f0d719`。以下校验和样片复现只需要另附的 8 条视频。
+
 [直接看 R07 左右对照](https://github.com/232185qqq/magi2-acceleration-lab/releases/download/v1.0.0/R07-native16-vs-v3-low8.mp4) · [下载全部 8 个样片](https://github.com/232185qqq/magi2-acceleration-lab/releases/tag/v1.0.0) · [文件摘要](assets.json)
 
 R07 有原生、两档加速、追加一次修正共四条 Wan 原片，另有一条对照。R08 包含同一结果的 Wan 解码、Turbo 解码和处理版。全部为无声研究样片。仓库内的 [r16.mp4](r16.mp4) 是另一次 432p 实验。
